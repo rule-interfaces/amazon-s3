@@ -93,7 +93,7 @@ extension Amazon.S3.API.Test.Unit {
 }
 
 extension Amazon.S3.API.Test.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the fake answers each call as the implementation does`() async {
         let held = Amazon.S3.Holding(objects: ["a": bytes("hello")])
         let api = Amazon.S3.API.holding(held)
@@ -106,7 +106,7 @@ extension Amazon.S3.API.Test.Integration {
         #expect(await Amazon.S3.API.Laws.answers(Amazon.S3.Objects.Size.self, .init(of: "gone"), at: objects, as: api))
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a refusal is read with S3's code and message and its status`() async {
         let api = Amazon.S3.API(sending: Amazon.S3.API.served(.holding(Amazon.S3.Holding())))
 

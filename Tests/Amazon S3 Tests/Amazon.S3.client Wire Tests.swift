@@ -69,7 +69,7 @@
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `the size of an object is its content length, and an absent object is refused as not found`() async throws {
             let script = Script([
                 Answer(status: 200, fields: ["Content-Length": "150000000"]),
@@ -87,7 +87,7 @@
             )
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a range is the body of a 206, and any other success is unreadable`() async throws {
             let script = Script([Answer(status: 206, body: [1, 2, 3]), Answer(status: 200, body: [1, 2, 3])])
             let s3 = try script.api()
@@ -96,7 +96,7 @@
             #expect(script.seen.withLock { $0.first } == Seen(method: "GET", address: "https://films.store.example/k", range: "bytes=5-7", signed: true))
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a removal and a creation succeed on a success, and a 404, a 409 and a lost send are failures`() async throws {
             let script = Script([Answer(status: 204), Answer(status: 404), Answer(status: 200), Answer(status: 409), Answer(status: 500)])
             let s3 = try script.api()
@@ -109,7 +109,7 @@
             #expect(script.seen.withLock { $0.map(\.method) } == ["DELETE", "DELETE", "PUT", "PUT", "DELETE", "DELETE"])
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `an object is written whole and read back whole, and an absent object is refused as not found`() async throws {
             let script = Script([Answer(status: 200), Answer(status: 200, body: [7, 8]), Answer(status: 404), Answer(status: 403)])
             let s3 = try script.api()
@@ -122,7 +122,7 @@
             )
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `an upload in parts gives each part's tag, and a finish that answers 200 with an error is refused`() async throws {
             let started = Array("<InitiateMultipartUploadResult><Key>films/k</Key><UploadId>2~abc</UploadId></InitiateMultipartUploadResult>".utf8)
             let failed = Array("<Error><Code>InternalError</Code></Error>".utf8)

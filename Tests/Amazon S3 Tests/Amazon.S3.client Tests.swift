@@ -42,7 +42,7 @@
     extension Amazon.S3.Bucket.Test.Integration {
         typealias Test = Amazon.S3.Bucket.Test
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `the client writes, reads, sizes and removes an object in the bucket over the fake`() async throws {
             let held = Amazon.S3.Holding()
             let asked = Mutex<[HTTP.Router.Request]>([])
@@ -69,7 +69,7 @@
             )
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a range of Amazon's own example object is signed with Amazon's published signature`() async throws {
             let asked = Mutex<[HTTP.Router.Request]>([])
             let s3 = try Test.api(Amazon.S3.Holding(objects: ["test.txt": bytes("0123456789abc")]), record: { request in asked.withLock { $0.append(request) } })
@@ -87,7 +87,7 @@
             )
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a write is signed over the digest of its bytes`() async throws {
             let asked = Mutex<[HTTP.Router.Request]>([])
             let s3 = try Test.api(Amazon.S3.Holding(), record: { request in asked.withLock { $0.append(request) } })

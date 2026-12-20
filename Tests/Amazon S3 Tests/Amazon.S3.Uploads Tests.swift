@@ -76,7 +76,7 @@ extension Amazon.S3.Uploads.Test.Unit {
 }
 
 extension Amazon.S3.Uploads.Test.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `an object is written in parts and joined in the order of their tags`() async throws {
         let held = Amazon.S3.Holding()
         let api = Amazon.S3.API(sending: Amazon.S3.API.served(.holding(held)))
@@ -90,7 +90,7 @@ extension Amazon.S3.Uploads.Test.Integration {
         #expect(text(try await api.objects.read("films/a.mp4")) == "Hello, world")
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `an abandoned upload is gone, and a second abandon is refused as not found`() async throws {
         let held = Amazon.S3.Holding()
         let api = Amazon.S3.API(sending: Amazon.S3.API.served(.holding(held)))
@@ -105,7 +105,7 @@ extension Amazon.S3.Uploads.Test.Integration {
         #expect(await held.objects.isEmpty)
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `an error that S3 sends with a 200 when it finishes is a refusal`() async {
         let api = Amazon.S3.API(sending: { _ in
             var response = HTTP.Router.Response(status: .ok)
@@ -118,7 +118,7 @@ extension Amazon.S3.Uploads.Test.Integration {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the fake refuses a part of an unknown upload as the implementation does`() async throws {
         let held = Amazon.S3.Holding()
         let api = Amazon.S3.API.holding(held)
