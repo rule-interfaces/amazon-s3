@@ -1,5 +1,4 @@
 public import Amazon_S3
-import HTTP_Router_Interface
 
 extension Amazon.S3.API {
     public static func holding(_ held: Amazon.S3.Holding) -> Self {

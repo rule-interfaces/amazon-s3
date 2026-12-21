@@ -1,20 +1,19 @@
-public import Amazon_S3
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Interface
-public import Interface
+import Amazon_S3
+import HTTP
+import HTTP_Router
+import HTTP_Router_Interface
+import Interface
 
 extension Amazon.S3.API {
-    @frozen
-    public enum Laws {}
+    enum Laws {}
 }
 
 extension Amazon.S3.API.Laws {
-    public static func reads(_ call: Amazon.S3.API.Call) throws(HTTP.Router.Error) -> Bool {
+    static func reads(_ call: Amazon.S3.API.Call) throws(HTTP.Router.Error) -> Bool {
         try HTTP.Law.reads(call, with: Amazon.S3.API.router)
     }
 
-    public static func answers<Head: HTTP.Answered>(
+    static func answers<Head: HTTP.Answered>(
         _ operation: Head.Type,
         _ input: Head.Input,
         at path: Interface.Path<Amazon.S3.API, Head.Owner>,

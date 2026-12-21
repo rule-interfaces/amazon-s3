@@ -64,13 +64,13 @@ let package = Package(
             name: "Amazon S3 HTTP Client",
             dependencies: [
                 .target(name: "Amazon S3"),
-                .product(name: "Amazon Signature", package: "amazon-signature"),
-                .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Client", package: "http-client"),
-                .product(name: "HTTP Client Interface", package: "http-client"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Amazon Signature", package: "amazon-signature", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
         .target(
@@ -87,6 +87,7 @@ let package = Package(
                 .target(name: "Amazon S3 HTTP Client"),
                 .target(name: "Amazon S3 Test Support"),
                 .product(name: "Amazon Signature", package: "amazon-signature"),
+                .product(name: "Coder", package: "coder"),
                 .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
