@@ -43,7 +43,7 @@
         static func canonical(path segments: [String]) -> String {
             var path = ""
             for segment in segments {
-                path += "/" + Self.decoded(segment[...])
+                path += "/" + Self.decoded(Substring(segment))
             }
             return path.isEmpty ? "/" : path
         }

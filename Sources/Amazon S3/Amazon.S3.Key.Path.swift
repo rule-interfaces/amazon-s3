@@ -5,7 +5,7 @@ import IETF_RFC_3986
 public import IETF_RFC_9110
 
 extension Amazon.S3.Key {
-    @frozen public struct Path: Sendable, Hashable {
+    @frozen public struct Path: Hashable {
         public init() {}
     }
 }

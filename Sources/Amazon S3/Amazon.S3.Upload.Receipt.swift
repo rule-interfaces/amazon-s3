@@ -4,7 +4,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension Amazon.S3.Upload {
-    @frozen public struct Receipt: Sendable {
+    @frozen public struct Receipt {
         public init() {}
     }
 }
@@ -39,3 +39,6 @@ extension Amazon.S3.Upload.Receipt: Coding {
         buffer.content = nil
     }
 }
+
+extension Amazon.S3.Upload.Receipt: Swift.Equatable {}
+extension Amazon.S3.Upload.Receipt: Swift.Hashable {}

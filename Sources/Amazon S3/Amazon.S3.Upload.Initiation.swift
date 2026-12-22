@@ -5,7 +5,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension Amazon.S3.Upload {
-    @frozen public struct Initiation: Sendable {
+    @frozen public struct Initiation {
         public init() {}
     }
 }
@@ -43,3 +43,6 @@ extension Amazon.S3.Upload.Initiation: Coding {
         buffer.content = text.utf8.map(Byte.init(bitPattern:))
     }
 }
+
+extension Amazon.S3.Upload.Initiation: Swift.Equatable {}
+extension Amazon.S3.Upload.Initiation: Swift.Hashable {}

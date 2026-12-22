@@ -1,5 +1,5 @@
 extension Amazon.S3 {
-    @frozen public struct Error: Sendable, Hashable {
+    @frozen public struct Error: Hashable {
         public let code: String
         public let message: String
 

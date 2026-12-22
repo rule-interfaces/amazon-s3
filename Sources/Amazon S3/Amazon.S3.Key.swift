@@ -1,5 +1,5 @@
 extension Amazon.S3 {
-    @frozen public struct Key: RawRepresentable, Sendable, Hashable {
+    @frozen public struct Key: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {

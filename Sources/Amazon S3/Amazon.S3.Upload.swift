@@ -1,6 +1,6 @@
 extension Amazon.S3 {
     @frozen
-    public struct Upload: Sendable, Hashable {
+    public struct Upload: Hashable {
         public let key: String
         public let id: String
 

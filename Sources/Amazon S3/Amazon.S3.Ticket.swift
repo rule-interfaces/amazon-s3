@@ -64,3 +64,5 @@ extension Amazon.S3.Ticket {
         return result + "\""
     }
 }
+
+extension Amazon.S3.Ticket: Swift.Hashable {}

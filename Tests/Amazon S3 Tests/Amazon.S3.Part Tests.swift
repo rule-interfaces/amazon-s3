@@ -51,4 +51,14 @@ struct `Amazon.S3.Part Tests` {
         try Amazon.S3.Upload.Completion().serialize(["\"a\"", "b&c"], into: &request)
         #expect(try Amazon.S3.Upload.Completion().parse(&request) == ["\"a\"", "b&c"])
     }
+
+    @Test
+    func `a message without a body is empty content, no completion and no started upload`() throws {
+        var found = HTTP.Router.Response(status: .ok)
+        #expect(try Amazon.S3.Content(.ok).parse(&found).isEmpty)
+        var finish = HTTP.Router.Request(method: .post, target: .asterisk)
+        #expect(throws: HTTP.Router.Error.mismatch) { try Amazon.S3.Upload.Completion().parse(&finish) }
+        var started = HTTP.Router.Response(status: .ok)
+        #expect(throws: HTTP.Router.Error.malformed) { try Amazon.S3.Upload.Initiation().parse(&started) }
+    }
 }

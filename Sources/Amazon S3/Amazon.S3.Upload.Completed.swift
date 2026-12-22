@@ -5,7 +5,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension Amazon.S3.Upload {
-    @frozen public struct Completed: Sendable {
+    @frozen public struct Completed {
         public init() {}
     }
 }
@@ -33,3 +33,6 @@ extension Amazon.S3.Upload.Completed: Coding {
         buffer.content = "<CompleteMultipartUploadResult></CompleteMultipartUploadResult>".utf8.map(Byte.init(bitPattern:))
     }
 }
+
+extension Amazon.S3.Upload.Completed: Swift.Equatable {}
+extension Amazon.S3.Upload.Completed: Swift.Hashable {}

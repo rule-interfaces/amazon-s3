@@ -5,7 +5,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension Amazon.S3.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public let withinSuccess: Bool
 
         public init(withinSuccess: Bool = false) {
@@ -59,3 +59,6 @@ extension Amazon.S3.Failure.Refusal: Coding {
         text.replacing("&lt;", with: "<").replacing("&gt;", with: ">").replacing("&quot;", with: "\"").replacing("&apos;", with: "'").replacing("&amp;", with: "&")
     }
 }
+
+extension Amazon.S3.Failure.Refusal: Swift.Equatable {}
+extension Amazon.S3.Failure.Refusal: Swift.Hashable {}

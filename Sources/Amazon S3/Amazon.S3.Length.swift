@@ -5,7 +5,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension Amazon.S3 {
-    @frozen public struct Length: Sendable {
+    @frozen public struct Length {
         public init() {}
     }
 }
@@ -40,3 +40,6 @@ extension Amazon.S3.Length: Coding {
         buffer.content = nil
     }
 }
+
+extension Amazon.S3.Length: Swift.Equatable {}
+extension Amazon.S3.Length: Swift.Hashable {}

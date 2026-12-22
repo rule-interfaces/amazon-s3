@@ -4,7 +4,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension Amazon.S3.Bucket {
-    @frozen public struct Root: Sendable, Hashable {
+    @frozen public struct Root: Hashable {
         public init() {}
     }
 }

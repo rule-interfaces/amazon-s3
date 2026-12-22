@@ -23,3 +23,5 @@ extension Amazon.S3.Bucket {
         "https://" + authority
     }
 }
+
+extension Amazon.S3.Bucket: Swift.Hashable {}

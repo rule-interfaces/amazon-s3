@@ -3,7 +3,7 @@ public import IETF_RFC_9110
 public import Ordinal
 
 extension Amazon.S3 {
-    @frozen public struct Range: Sendable, Hashable {
+    @frozen public struct Range: Hashable {
         public let offset: Ordinal
         public let count: Cardinal
 

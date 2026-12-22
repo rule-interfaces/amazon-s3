@@ -7,6 +7,7 @@
     import HTTP_Client
     import HTTP_Client_Interface
     import IETF_RFC_1123
+    import IETF_RFC_3986
     import IETF_RFC_9110
     import Synchronization
     import Testing
@@ -69,6 +70,18 @@
                     )
                 )
             }
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `a signed request to an address without a path is sent to the root`() async throws {
+            let address = Mutex("")
+            let transport = HTTP.Client { request throws(HTTP.Client.Error) in
+                address.withLock { $0 = request.target.reference ?? "" }
+                return IETF.RFC.`9110`.Message.Response(status: .init(200))
+            }
+            let client = transport.signed(by: .init(id: "key", secret: "secret"), region: "us-east-1", service: "s3", now: { 1_369_353_600 })
+            _ = try await client.send(.init(method: .get, target: .resource(IETF.RFC.`3986`.URI(unchecked: "https://store.example"))))
+            #expect(address.withLock { $0 } == "https://store.example/")
         }
 
         @Test(.timeLimit(.minutes(1)))

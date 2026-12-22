@@ -5,7 +5,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension Amazon.S3.Upload {
-    @frozen public struct Completion: Sendable, Hashable {
+    @frozen public struct Completion: Hashable {
         public init() {}
     }
 }

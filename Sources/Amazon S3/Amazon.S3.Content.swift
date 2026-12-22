@@ -5,7 +5,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension Amazon.S3 {
-    @frozen public struct Content: Sendable {
+    @frozen public struct Content {
         public let status: IETF.RFC.`9110`.Status
 
         public init(_ status: IETF.RFC.`9110`.Status) {
@@ -37,3 +37,6 @@ extension Amazon.S3.Content: Coding {
         buffer.content = output
     }
 }
+
+extension Amazon.S3.Content: Swift.Equatable {}
+extension Amazon.S3.Content: Swift.Hashable {}

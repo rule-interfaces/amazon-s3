@@ -2,7 +2,7 @@ public import Amazon_Signature
 
 extension Amazon.S3 {
     @frozen
-    public struct Link: Sendable, Equatable {
+    public struct Link: Equatable {
         public let address: String
 
         public init(
@@ -40,3 +40,5 @@ extension Amazon.S3 {
 extension Amazon.S3.Link {
     static let unsigned = "UNSIGNED-PAYLOAD"
 }
+
+extension Amazon.S3.Link: Swift.Hashable {}
