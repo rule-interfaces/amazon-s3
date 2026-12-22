@@ -67,7 +67,6 @@ let package = Package(
                 .product(name: "Amazon Signature", package: "amazon-signature", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
@@ -76,8 +75,7 @@ let package = Package(
         .target(
             name: "Amazon S3 Test Support",
             dependencies: [
-                .target(name: "Amazon S3"),
-                .product(name: "Interface Test Support", package: "interface"),
+                .target(name: "Amazon S3")
             ]
         ),
         .testTarget(
