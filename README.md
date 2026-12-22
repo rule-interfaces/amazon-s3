@@ -1,17 +1,136 @@
 # amazon-s3
 
-Use this package when a program keeps objects in a bucket of Amazon S3, or of a store that speaks its protocol, and you want each call as one typed value. `Amazon.S3.API` is the root of the interfaces. Its `objects` is the contract `Amazon.S3.Objects` with `write`, `read`, `slice` (a range), `size` and `remove`, and its `buckets` is `Amazon.S3.Buckets` with `create`. A call anywhere is one value, such as `.objects(.slice("test.txt", range: .init(offset: 0, count: 10)))`, and `Amazon.S3.API.router` prints it as a request and reads the request back. Build the client with `Amazon.S3.API(over: Amazon.S3.client(bucket: bucket, credential: credential, now: now, over: transport))` from the product `Amazon S3 HTTP Client` with the trait `HTTPClient`. The ticket for a browser's form post (`Amazon.S3.Ticket`) and a signed link to an object (`Amazon.S3.Link`) are values, not calls. `Amazon S3 Test Support` holds an implementation that holds objects in memory, the served fake and the laws as functions. The package follows stripe, the reference for a vendor's API. Signature Version 4 is `amazon-signature`'s; this package wraps it around the client.
+Amazon S3's API as one typed interface: each call is one value, printed as a signed request and read back.
 
-## What is written, and what follows
+Class: composition.
 
-- Per operation, the requirement in the `@Interface` protocol and one typed route, `static var route: HTTP.Route<Input>`, as an extension of the operation's symbol (`Amazon.S3.Objects.Slice`): a method, the key as the path, and one part per parameter in the order of the parameters. An operation whose answer is bytes or a size states its reply.
-- Once for the vendor, `Amazon.S3.Failure` as an `HTTP.Failure`: its refusal reads and writes S3's `<Error><Code>…</Code><Message>…</Message></Error>` with the status. And `Amazon.S3.client(bucket:credential:now:over:)`: the bucket's origin and the signature.
-- Every other thing follows: the router of every call (`extension Amazon.S3.API: HTTP.Interface {}`), the client from a send function or a transport, `HTTP.answer(request, with: implementation)` for a server or a fake, and the test doubles of interface.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
-## Laws
+## Install
 
-- `Amazon.S3.API.router` prints `objects.write(bytes, to: key)` as `PUT /<key>` with the bytes as the body, `objects.read(key)` as `GET /<key>`, `objects.slice(key, range:)` as `GET /<key>` with `Range: bytes=<first>-<last>`, `objects.size(of: key)` as `HEAD /<key>`, `objects.remove(key)` as `DELETE /<key>`, and `buckets.create()` as `PUT /`. A key keeps its slashes; every other byte of it but letters, digits, `-`, `_`, `.` and `~` is escaped. It reads each such request back as the same call. Each route has a test of its printed request.
-- A response with a status from 400 to 599 is `Amazon.S3.Failure.refused` with S3's code and message and the status; a refusal with no body, such as the answer to a `HEAD`, is `refused` with no error and the status. `read` takes the body of a 200, `slice` the body of a 206, and `size` the `Content-Length` of a success; any other answer is `unreadable`. A send that throws is `unreachable`. Only a refusal can be written by an answer. A call does not hide a refusal: an object that is not there is `refused` with the status 404 for `read`, `size`, `remove` and `abandon`, and a bucket that is there already is `refused` with 409 for `create`, so the caller decides which of them is a success. A slice gives the bytes of the 206 as they are; a caller that needs exactly `count` bytes checks their count.
-- `Amazon.S3.client(bucket:credential:now:over:)` resolves each target against the bucket's address and signs each request with Signature Version 4 for the bucket's region at the moment `now` gives, in seconds since 1970: it sets `x-amz-content-sha256` to the digest of the body, `x-amz-date` and `Authorization`, and signs the host and every other field of the request. `HTTP.Client.signed(by:region:service:now:)` is that signature alone, for another service. Amazon's published example of a range read gets Amazon's published signature.
-- A ticket holds a policy for exactly one key and one size, good until its expiry, and the fields a form carries before its file. After the post the bucket sends the browser to the ticket's redirect.
-- In `Amazon S3 Test Support`, `Amazon.S3.API.served(_:)` is a function from a request to a response that answers with an implementation, `Amazon.S3.API.holding(_:)` holds objects in memory, and `Amazon.S3.API.Laws.reads(_:)` and `Amazon.S3.API.Laws.answers(_:_:at:as:)` call http-router's laws with the root.
+- `.package(url: "https://github.com/rule-interfaces/amazon-s3", branch: "main")`
+- `.product(name: "Amazon S3", package: "amazon-s3")`
+- `.product(name: "Amazon S3 HTTP Client", package: "amazon-s3")`
+- `.product(name: "Amazon S3 Test Support", package: "amazon-s3")`
+
+## Products
+
+- `Amazon S3` (library)
+- `Amazon S3 HTTP Client` (library)
+- `Amazon S3 Test Support` (library)
+
+## Traits
+
+- `HTTPClient`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Amazon_S3
+
+- `Amazon.S3` (enum)
+- `Amazon.S3.API` (struct)
+- `Amazon.S3.API.Interface` (protocol)
+- `Amazon.S3.Bucket` (struct)
+- `Amazon.S3.Bucket.Root` (struct)
+- `Amazon.S3.Bucket.Root.Buffer` (typealias)
+- `Amazon.S3.Bucket.Root.Failure` (typealias)
+- `Amazon.S3.Bucket.Root.Input` (typealias)
+- `Amazon.S3.Bucket.Root.Output` (typealias)
+- `Amazon.S3.Buckets` (struct)
+- `Amazon.S3.Buckets.Interface` (protocol)
+- `Amazon.S3.Content` (struct)
+- `Amazon.S3.Content.Body` (typealias)
+- `Amazon.S3.Content.Buffer` (typealias)
+- `Amazon.S3.Content.Failure` (typealias)
+- `Amazon.S3.Content.Input` (typealias)
+- `Amazon.S3.Content.Output` (typealias)
+- `Amazon.S3.Error` (struct)
+- `Amazon.S3.Failure` (enum)
+- `Amazon.S3.Failure.Refusal` (struct)
+- `Amazon.S3.Failure.Refusal.Body` (typealias)
+- `Amazon.S3.Failure.Refusal.Buffer` (typealias)
+- `Amazon.S3.Failure.Refusal.Failure` (typealias)
+- `Amazon.S3.Failure.Refusal.Input` (typealias)
+- `Amazon.S3.Failure.Refusal.Output` (typealias)
+- `Amazon.S3.Key` (struct)
+- `Amazon.S3.Key.Path` (struct)
+- `Amazon.S3.Key.Path.Buffer` (typealias)
+- `Amazon.S3.Key.Path.Failure` (typealias)
+- `Amazon.S3.Key.Path.Input` (typealias)
+- `Amazon.S3.Key.Path.Output` (typealias)
+- `Amazon.S3.Length` (struct)
+- `Amazon.S3.Length.Body` (typealias)
+- `Amazon.S3.Length.Buffer` (typealias)
+- `Amazon.S3.Length.Failure` (typealias)
+- `Amazon.S3.Length.Input` (typealias)
+- `Amazon.S3.Length.Output` (typealias)
+- `Amazon.S3.Link` (struct)
+- `Amazon.S3.Objects` (struct)
+- `Amazon.S3.Objects.Interface` (protocol)
+- `Amazon.S3.Range` (struct)
+- `Amazon.S3.Ticket` (struct)
+- `Amazon.S3.Upload` (struct)
+- `Amazon.S3.Upload.Address` (struct)
+- `Amazon.S3.Upload.Address.Buffer` (typealias)
+- `Amazon.S3.Upload.Address.Failure` (typealias)
+- `Amazon.S3.Upload.Address.Input` (typealias)
+- `Amazon.S3.Upload.Address.Output` (typealias)
+- `Amazon.S3.Upload.Completed` (struct)
+- `Amazon.S3.Upload.Completed.Body` (typealias)
+- `Amazon.S3.Upload.Completed.Buffer` (typealias)
+- `Amazon.S3.Upload.Completed.Failure` (typealias)
+- `Amazon.S3.Upload.Completed.Input` (typealias)
+- `Amazon.S3.Upload.Completed.Output` (typealias)
+- `Amazon.S3.Upload.Completion` (struct)
+- `Amazon.S3.Upload.Completion.Body` (typealias)
+- `Amazon.S3.Upload.Completion.Buffer` (typealias)
+- `Amazon.S3.Upload.Completion.Failure` (typealias)
+- `Amazon.S3.Upload.Completion.Input` (typealias)
+- `Amazon.S3.Upload.Completion.Output` (typealias)
+- `Amazon.S3.Upload.Initiation` (struct)
+- `Amazon.S3.Upload.Initiation.Body` (typealias)
+- `Amazon.S3.Upload.Initiation.Buffer` (typealias)
+- `Amazon.S3.Upload.Initiation.Failure` (typealias)
+- `Amazon.S3.Upload.Initiation.Input` (typealias)
+- `Amazon.S3.Upload.Initiation.Output` (typealias)
+- `Amazon.S3.Upload.Receipt` (struct)
+- `Amazon.S3.Upload.Receipt.Body` (typealias)
+- `Amazon.S3.Upload.Receipt.Buffer` (typealias)
+- `Amazon.S3.Upload.Receipt.Failure` (typealias)
+- `Amazon.S3.Upload.Receipt.Input` (typealias)
+- `Amazon.S3.Upload.Receipt.Output` (typealias)
+- `Amazon.S3.Uploads` (struct)
+- `Amazon.S3.Uploads.Interface` (protocol)
+
+### Amazon_S3_Test_Support
+
+- `Amazon.S3.Holding` (class)
+
+## Operations
+
+### `Amazon.S3.Buckets`
+
+- `create()`: `PUT /`
+
+### `Amazon.S3.Objects`
+
+- `write(_:to:)`: `PUT /`
+- `slice(_:range:)`: `GET /`
+- `size(of:)`: `HEAD /`
+- `read(_:)`: `GET /`
+- `remove(_:)`: `DELETE /`
+
+### `Amazon.S3.Uploads`
+
+- `start(_:)`: `POST /`
+- `send(_:to:part:)`: `PUT /`
+- `finish(_:tags:)`: `POST /`
+- `abandon(_:)`: `DELETE /`
