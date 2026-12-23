@@ -24,11 +24,14 @@
                 let moment = Amazon.Signature.Moment(epoch: .seconds(now()))
                 let payload = Amazon.Signature.digest((request.content ?? []).map(\.bitPattern))
                 var signed = request
-                for name in ["Authorization", "x-amz-content-sha256", "x-amz-date", "Host"] {
+                for name in ["Authorization", "x-amz-content-sha256", "x-amz-date", "x-amz-security-token", "Host"] {
                     signed.headers.remove(IETF.RFC.`9110`.Field.Name(unchecked: name))
                 }
                 signed.headers.append(IETF.RFC.`9110`.Field(name: .init(unchecked: "x-amz-content-sha256"), value: .init(unchecked: payload)))
                 signed.headers.append(IETF.RFC.`9110`.Field(name: .init(unchecked: "x-amz-date"), value: .init(unchecked: moment.stamp)))
+                if let token = credential.token {
+                    signed.headers.append(IETF.RFC.`9110`.Field(name: .init(unchecked: "x-amz-security-token"), value: .init(unchecked: token)))
+                }
                 let headers = [Amazon.Signature.Pair("Host", authority)] + signed.headers.map { Amazon.Signature.Pair($0.name.description, $0.value.description) }
                 let canonical = Amazon.Signature.Request(method: request.method.description, path: path, query: query, headers: headers, payload: payload)
                 let authorization = Amazon.Signature.authorization(of: canonical, at: moment, region: region, service: service, credential: credential)

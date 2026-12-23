@@ -20,7 +20,7 @@ extension Amazon.S3 {
             let scope = Amazon.Signature.Scope(moment: moment, region: bucket.region, service: Amazon.S3.service)
             let holder = credential.id + "/" + scope.path
             let quoted = Self.quoted
-            let conditions: [String] = [
+            var conditions: [String] = [
                 "{\"bucket\":" + quoted(bucket.name) + "}",
                 "{\"key\":" + quoted(key) + "}",
                 "{\"success_action_redirect\":" + quoted(redirect) + "}",
@@ -29,10 +29,11 @@ extension Amazon.S3 {
                 "{\"x-amz-credential\":" + quoted(holder) + "}",
                 "{\"x-amz-date\":" + quoted(moment.stamp) + "}",
             ]
+            if let token = credential.token { conditions.append("{\"x-amz-security-token\":" + quoted(token) + "}") }
             let text = "{\"expiration\":" + quoted(expiry.extended) + ",\"conditions\":[" + conditions.joined(separator: ",") + "]}"
             let policy = IETF.RFC.`4648`.Base64.Encoder()(text.utf8.map { Byte($0) })
             address = bucket.address + "/"
-            fields = [
+            var fields: [Amazon.Signature.Pair] = [
                 .init("key", key),
                 .init("success_action_redirect", redirect),
                 .init("x-amz-algorithm", Amazon.Signature.algorithm),
@@ -41,6 +42,8 @@ extension Amazon.S3 {
                 .init("policy", policy),
                 .init("x-amz-signature", Amazon.Signature.code(of: policy, key: Amazon.Signature.key(of: credential, for: scope))),
             ]
+            if let token = credential.token { fields.append(.init("x-amz-security-token", token)) }
+            self.fields = fields
         }
     }
 }

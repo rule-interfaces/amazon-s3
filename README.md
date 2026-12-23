@@ -66,16 +66,45 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Amazon.S3.Key.Path.Failure` (typealias)
 - `Amazon.S3.Key.Path.Input` (typealias)
 - `Amazon.S3.Key.Path.Output` (typealias)
-- `Amazon.S3.Length` (struct)
-- `Amazon.S3.Length.Body` (typealias)
-- `Amazon.S3.Length.Buffer` (typealias)
-- `Amazon.S3.Length.Failure` (typealias)
-- `Amazon.S3.Length.Input` (typealias)
-- `Amazon.S3.Length.Output` (typealias)
 - `Amazon.S3.Link` (struct)
+- `Amazon.S3.Listing` (struct)
+- `Amazon.S3.Listing.Entry` (struct)
+- `Amazon.S3.Listing.Page` (struct)
+- `Amazon.S3.Listing.Query` (struct)
+- `Amazon.S3.Listing.Query.Body` (typealias)
+- `Amazon.S3.Listing.Query.Buffer` (typealias)
+- `Amazon.S3.Listing.Query.Failure` (typealias)
+- `Amazon.S3.Listing.Query.Input` (typealias)
+- `Amazon.S3.Listing.Query.Output` (typealias)
+- `Amazon.S3.Listing.Results` (struct)
+- `Amazon.S3.Listing.Results.Body` (typealias)
+- `Amazon.S3.Listing.Results.Buffer` (typealias)
+- `Amazon.S3.Listing.Results.Failure` (typealias)
+- `Amazon.S3.Listing.Results.Input` (typealias)
+- `Amazon.S3.Listing.Results.Output` (typealias)
+- `Amazon.S3.Metadata` (struct)
+- `Amazon.S3.Metadata.Headers` (struct)
+- `Amazon.S3.Metadata.Headers.Body` (typealias)
+- `Amazon.S3.Metadata.Headers.Buffer` (typealias)
+- `Amazon.S3.Metadata.Headers.Failure` (typealias)
+- `Amazon.S3.Metadata.Headers.Input` (typealias)
+- `Amazon.S3.Metadata.Headers.Output` (typealias)
 - `Amazon.S3.Objects` (struct)
 - `Amazon.S3.Objects.Interface` (protocol)
 - `Amazon.S3.Range` (struct)
+- `Amazon.S3.Source` (struct)
+- `Amazon.S3.Source.Copied` (struct)
+- `Amazon.S3.Source.Copied.Body` (typealias)
+- `Amazon.S3.Source.Copied.Buffer` (typealias)
+- `Amazon.S3.Source.Copied.Failure` (typealias)
+- `Amazon.S3.Source.Copied.Input` (typealias)
+- `Amazon.S3.Source.Copied.Output` (typealias)
+- `Amazon.S3.Source.Header` (struct)
+- `Amazon.S3.Source.Header.Body` (typealias)
+- `Amazon.S3.Source.Header.Buffer` (typealias)
+- `Amazon.S3.Source.Header.Failure` (typealias)
+- `Amazon.S3.Source.Header.Input` (typealias)
+- `Amazon.S3.Source.Header.Output` (typealias)
 - `Amazon.S3.Ticket` (struct)
 - `Amazon.S3.Upload` (struct)
 - `Amazon.S3.Upload.Address` (struct)
@@ -122,9 +151,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### `Amazon.S3.Objects`
 
+- `list(_:)`: `GET /`
+- `copy(_:to:)`: `PUT /`
 - `write(_:to:)`: `PUT /`
 - `slice(_:range:)`: `GET /`
-- `size(of:)`: `HEAD /`
+- `metadata(of:)`: `HEAD /`
 - `read(_:)`: `GET /`
 - `remove(_:)`: `DELETE /`
 

@@ -52,6 +52,8 @@ extension Amazon.S3.Upload {
             case "<": result += "&lt;"
             case ">": result += "&gt;"
             case "\"": result += "&quot;"
+            case "\r": result += "&#13;"
+            case "\r\n": result += "&#13;\n"
             default: result.append(character)
             }
         }

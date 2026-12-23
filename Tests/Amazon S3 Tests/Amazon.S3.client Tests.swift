@@ -53,7 +53,7 @@
             try await s3.objects.write(bytes("Welcome to Amazon S3."), to: "films/a film.txt")
             #expect(text(try await s3.objects.read("films/a film.txt")) == "Welcome to Amazon S3.")
             #expect(text(try await s3.objects.slice("films/a film.txt", range: .init(offset: 11, count: 6))) == "Amazon")
-            #expect(try await s3.objects.size(of: "films/a film.txt") == 21)
+            #expect(try await s3.objects.metadata(of: "films/a film.txt").size == 21)
             try await s3.objects.remove("films/a film.txt")
             #expect(await held.objects.isEmpty)
 

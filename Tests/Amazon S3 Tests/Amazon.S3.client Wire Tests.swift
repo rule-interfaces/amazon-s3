@@ -90,21 +90,92 @@
         }
 
         @Test(.timeLimit(.minutes(1)))
-        func `the size of an object is its content length, and an absent object is refused as not found`() async throws {
+        func `what is known of an object is read from its headers, and an absent object is refused as not found`() async throws {
             let script = Script([
-                Answer(status: 200, fields: ["Content-Length": "150000000"]),
+                Answer(
+                    status: 200,
+                    fields: [
+                        "Content-Length": "150000000",
+                        "Content-Type": "video/mp4",
+                        "ETag": "\"9b2cf535f27731c974343645a3985328\"",
+                        "Last-Modified": "Mon, 12 Oct 2009 17:50:00 GMT",
+                        "x-amz-meta-take": "4",
+                    ]
+                ),
                 Answer(status: 404),
                 Answer(status: 200),
                 Answer(status: 403, body: Array("<Error>no</Error>".utf8)),
             ])
             let s3 = try script.api()
-            #expect(try await s3.objects.size(of: "films/a b.mp4") == 150_000_000)
-            await #expect(throws: Amazon.S3.Failure.refused(nil, .init(404))) { try await s3.objects.size(of: "films/none") }
-            await #expect(throws: Amazon.S3.Failure.unreadable) { try await s3.objects.size(of: "films/odd") }
-            await #expect(throws: Amazon.S3.Failure.refused(nil, .init(403))) { try await s3.objects.size(of: "films/shut") }
+            #expect(
+                try await s3.objects.metadata(of: "films/a b.mp4")
+                    == .init(
+                        size: 150_000_000,
+                        type: "video/mp4",
+                        tag: "\"9b2cf535f27731c974343645a3985328\"",
+                        modified: .init(secondsSinceUnixEpoch: 1_255_369_800),
+                        user: ["take": "4"]
+                    )
+            )
+            await #expect(throws: Amazon.S3.Failure.refused(nil, .init(404))) { try await s3.objects.metadata(of: "films/none") }
+            await #expect(throws: Amazon.S3.Failure.unreadable) { try await s3.objects.metadata(of: "films/odd") }
+            await #expect(throws: Amazon.S3.Failure.refused(nil, .init(403))) { try await s3.objects.metadata(of: "films/shut") }
             #expect(
                 script.seen.withLock { $0.first } == Seen(method: "HEAD", address: "https://films.store.example/films/a%20b.mp4", range: nil, signed: true)
             )
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `a listing is read from Amazon's XML, entities and all, with the token of the next page`() async throws {
+            let body = """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+                    <Name>films</Name><Prefix>a &amp; </Prefix><KeyCount>2</KeyCount><MaxKeys>2</MaxKeys><Delimiter>/</Delimiter>
+                    <IsTruncated>true</IsTruncated><NextContinuationToken>1ueGcxLPRx1Tr/XYExHnhbYLgveDs2J/wm36Hy4vbOwM=</NextContinuationToken>
+                    <Contents><Key>a &amp; &lt;b&gt;&#13;.txt</Key><LastModified>2009-10-12T17:50:00.000Z</LastModified>
+                        <ETag>&quot;fba9dede5f27731c9771645a39863328&quot;</ETag><Size>434234</Size><StorageClass>STANDARD</StorageClass></Contents>
+                    <CommonPrefixes><Prefix>a &amp; c/</Prefix></CommonPrefixes>
+                </ListBucketResult>
+                """
+            let script = Script([Answer(status: 200, body: Array(body.utf8)), Answer(status: 200, body: Array("<Other/>".utf8))])
+            let s3 = try script.api()
+            let page = try await s3.objects.list(.init(prefix: "a & ", delimiter: "/", limit: 2))
+            #expect(
+                page
+                    == .init(
+                        entries: [
+                            .init(
+                                key: "a & <b>\r.txt",
+                                size: 434_234,
+                                tag: "\"fba9dede5f27731c9771645a39863328\"",
+                                modified: .init(secondsSinceUnixEpoch: 1_255_369_800)
+                            )
+                        ],
+                        prefixes: ["a & c/"],
+                        next: "1ueGcxLPRx1Tr/XYExHnhbYLgveDs2J/wm36Hy4vbOwM="
+                    )
+            )
+            await #expect(throws: Amazon.S3.Failure.unreadable) { try await s3.objects.list(.init()) }
+            #expect(
+                script.seen.withLock { $0.first }
+                    == Seen(method: "GET", address: "https://films.store.example/?list-type=2&prefix=a%20%26%20&delimiter=%2F&max-keys=2", range: nil, signed: true)
+            )
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `a temporary credential's token is sent and signed with every request`() async throws {
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
+            let held = Mutex<[HTTP.Router.Request]>([])
+            let transport = HTTP.Client { request throws(HTTP.Client.Error) in
+                held.withLock { $0.append(request) }
+                return IETF.RFC.`9110`.Message.Response(status: .init(200))
+            }
+            let client = transport.signed(by: .init(id: "key", secret: "secret", token: "to/ken+="), region: "us-east-1", service: "s3", now: { 1_369_353_600 })
+            _ = try await client.send(.init(method: .get, target: .resource(IETF.RFC.`3986`.URI(unchecked: "https://store.example/k"))))
+
+            let request = try #require(held.withLock { $0.first })
+            #expect(request.headers[.init(unchecked: "x-amz-security-token")].first?.text == "to/ken+=")
+            #expect(request.headers[.authorization].first?.text.contains("SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-security-token,") == true)
         }
 
         @Test(.timeLimit(.minutes(1)))

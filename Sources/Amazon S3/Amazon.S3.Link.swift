@@ -14,13 +14,7 @@ extension Amazon.S3 {
         ) {
             let scope = Amazon.Signature.Scope(moment: moment, region: bucket.region, service: Amazon.S3.service)
             let path = "/" + key
-            let query: [Amazon.Signature.Pair] = [
-                .init("X-Amz-Algorithm", Amazon.Signature.algorithm),
-                .init("X-Amz-Credential", credential.id + "/" + scope.path),
-                .init("X-Amz-Date", moment.stamp),
-                .init("X-Amz-Expires", String(duration.components.seconds)),
-                .init("X-Amz-SignedHeaders", "host"),
-            ]
+            let query = Amazon.Signature.query(lasting: duration, in: scope, credential: credential)
             let request = Amazon.Signature.Request(
                 method: "GET",
                 path: path,
@@ -42,3 +36,17 @@ extension Amazon.S3.Link {
 }
 
 extension Amazon.S3.Link: Swift.Hashable {}
+
+extension Amazon.S3.Link: Swift.CustomStringConvertible, Swift.CustomDebugStringConvertible {
+    public var description: String {
+        "Amazon.S3.Link(" + address.prefix(while: { $0 != "?" }) + "?<redacted>)"
+    }
+
+    public var debugDescription: String { description }
+}
+
+#if !hasFeature(Embedded)
+    extension Amazon.S3.Link: Swift.CustomReflectable {
+        public var customMirror: Mirror { Mirror(self, children: ["address": description]) }
+    }
+#endif

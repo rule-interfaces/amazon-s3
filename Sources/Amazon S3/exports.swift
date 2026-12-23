@@ -8,3 +8,4 @@
 @_exported public import IETF_RFC_9110
 @_exported public import Interface
 @_exported public import Ordinal
+@_exported public import Time
