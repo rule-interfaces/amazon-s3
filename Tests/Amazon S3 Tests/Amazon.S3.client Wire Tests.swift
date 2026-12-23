@@ -25,6 +25,11 @@
             var signed: Bool
         }
 
+        actor Address {
+            var sent = ""
+            func record(_ address: String) { sent = address }
+        }
+
         struct Answer: Sendable {
             var status: Int
             var fields: [String: String] = [:]
@@ -74,14 +79,14 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `a signed request to an address without a path is sent to the root`() async throws {
-            let address = Mutex("")
+            let address = Address()
             let transport = HTTP.Client { request throws(HTTP.Client.Error) in
-                address.withLock { $0 = request.target.reference ?? "" }
+                await address.record(request.target.reference ?? "")
                 return IETF.RFC.`9110`.Message.Response(status: .init(200))
             }
             let client = transport.signed(by: .init(id: "key", secret: "secret"), region: "us-east-1", service: "s3", now: { 1_369_353_600 })
             _ = try await client.send(.init(method: .get, target: .resource(IETF.RFC.`3986`.URI(unchecked: "https://store.example"))))
-            #expect(address.withLock { $0 } == "https://store.example/")
+            #expect(await address.sent == "https://store.example/")
         }
 
         @Test(.timeLimit(.minutes(1)))
