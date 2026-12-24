@@ -21,7 +21,7 @@
             var request = Self.request
             let listing = Amazon.S3.Listing()
             Self.record("Amazon.S3.Listing.Query.serialize(_:into:)", expected: 9) {
-                Benchmark.consume(try? Amazon.S3.Listing.Query().serialize(listing, into: &request))
+                do { Benchmark.consume(try Amazon.S3.Listing.Query().serialize(listing, into: &request)) } catch {}
             }
         }
 
@@ -31,25 +31,25 @@
         func `Amazon.S3 answers by hand`() {
             var response = Self.response
             Self.record("Amazon.S3.Listing.Results.parse(_:)", expected: 1) {
-                Benchmark.consume(try? Amazon.S3.Listing.Results().parse(&response))
+                do { Benchmark.consume(try Amazon.S3.Listing.Results().parse(&response)) } catch {}
             }
             let page = Amazon.S3.Listing.Page(entries: [.init(key: "a", size: 1, tag: "a", modified: Self.modified)])
             Self.record("Amazon.S3.Listing.Results.serialize(_:into:)", expected: 3) {
-                Benchmark.consume(try? Amazon.S3.Listing.Results().serialize(page, into: &response))
+                do { Benchmark.consume(try Amazon.S3.Listing.Results().serialize(page, into: &response)) } catch {}
             }
             let metadata = Amazon.S3.Metadata(size: 1, type: "a", tag: "a", modified: Self.modified)
             Self.record("Amazon.S3.Metadata.Headers.serialize(_:into:)", expected: 1) {
-                Benchmark.consume(try? Amazon.S3.Metadata.Headers().serialize(metadata, into: &response))
+                do { Benchmark.consume(try Amazon.S3.Metadata.Headers().serialize(metadata, into: &response)) } catch {}
             }
             Self.record("Amazon.S3.Source.Copied.serialize(_:into:)", expected: 1) {
-                Benchmark.consume(try? Amazon.S3.Source.Copied().serialize((), into: &response))
+                do { Benchmark.consume(try Amazon.S3.Source.Copied().serialize((), into: &response)) } catch {}
             }
             Self.record("Amazon.S3.Upload.Completed.serialize(_:into:)", expected: 1) {
-                Benchmark.consume(try? Amazon.S3.Upload.Completed().serialize((), into: &response))
+                do { Benchmark.consume(try Amazon.S3.Upload.Completed().serialize((), into: &response)) } catch {}
             }
             let upload = Amazon.S3.Upload(key: "a", id: "a")
             Self.record("Amazon.S3.Upload.Initiation.serialize(_:into:)", expected: 1) {
-                Benchmark.consume(try? Amazon.S3.Upload.Initiation().serialize(upload, into: &response))
+                do { Benchmark.consume(try Amazon.S3.Upload.Initiation().serialize(upload, into: &response)) } catch {}
             }
         }
 
@@ -59,11 +59,11 @@
             var request = Self.request
             let source = Amazon.S3.Source(bucket: "a", key: "a")
             Self.record("Amazon.S3.Source.Header.serialize(_:into:)", expected: 2) {
-                Benchmark.consume(try? Amazon.S3.Source.Header().serialize(source, into: &request))
+                do { Benchmark.consume(try Amazon.S3.Source.Header().serialize(source, into: &request)) } catch {}
             }
             let tags = ["a", "b"]
             Self.record("Amazon.S3.Upload.Completion.serialize(_:into:)", expected: 1) {
-                Benchmark.consume(try? Amazon.S3.Upload.Completion().serialize(tags, into: &request))
+                do { Benchmark.consume(try Amazon.S3.Upload.Completion().serialize(tags, into: &request)) } catch {}
             }
         }
 
