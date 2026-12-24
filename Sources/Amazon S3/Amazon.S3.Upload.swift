@@ -16,17 +16,25 @@ extension Amazon.S3.Upload {
 
     public static func completion(of tags: [String]) -> String {
         var text = ""
-        text.reserveCapacity(tags.reduce(51) { $0 + 64 + 6 * $1.utf8.count })
-        text += "<CompleteMultipartUpload>"
-        for (index, tag) in tags.enumerated() {
-            text += "<Part><PartNumber>"
-            text += String(index + 1)
-            text += "</PartNumber><ETag>"
-            escape(tag, into: &text)
-            text += "</ETag></Part>"
-        }
-        text += "</CompleteMultipartUpload>"
+        text.reserveCapacity(length(completing: tags))
+        completion(of: tags, into: &text)
         return text
+    }
+
+    static func length(completing tags: [String]) -> Int {
+        tags.reduce(51) { $0 + 64 + 6 * $1.utf8.count }
+    }
+
+    static func completion(of tags: [String], into result: inout some TextOutputStream) {
+        result.write("<CompleteMultipartUpload>")
+        for (index, tag) in tags.enumerated() {
+            result.write("<Part><PartNumber>")
+            result.write(String(index + 1))
+            result.write("</PartNumber><ETag>")
+            escape(tag, into: &result)
+            result.write("</ETag></Part>")
+        }
+        result.write("</CompleteMultipartUpload>")
     }
 
     static func index<Bytes: Swift.Collection<UInt8>>(of mark: String, in bytes: Bytes, from start: Bytes.Index) -> Bytes.Index? {
@@ -45,16 +53,16 @@ extension Amazon.S3.Upload {
         return result
     }
 
-    static func escape(_ text: String, into result: inout String) {
+    static func escape(_ text: String, into result: inout some TextOutputStream) {
         for character in text {
             switch character {
-            case "&": result += "&amp;"
-            case "<": result += "&lt;"
-            case ">": result += "&gt;"
-            case "\"": result += "&quot;"
-            case "\r": result += "&#13;"
-            case "\r\n": result += "&#13;\n"
-            default: result.append(character)
+            case "&": result.write("&amp;")
+            case "<": result.write("&lt;")
+            case ">": result.write("&gt;")
+            case "\"": result.write("&quot;")
+            case "\r": result.write("&#13;")
+            case "\r\n": result.write("&#13;\n")
+            default: result.write(String(character))
             }
         }
     }

@@ -33,6 +33,8 @@ extension Amazon.S3.Upload.Completion: Coding {
     }
 
     public func serialize(_ output: [String], into buffer: inout HTTP.Router.Request) throws(HTTP.Router.Error) {
-        buffer.content = Amazon.S3.Upload.completion(of: output).utf8.map(Byte.init(bitPattern:))
+        var document = Amazon.S3.Document(capacity: Amazon.S3.Upload.length(completing: output))
+        Amazon.S3.Upload.completion(of: output, into: &document)
+        buffer.content = document.bytes
     }
 }

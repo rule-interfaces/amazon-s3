@@ -60,22 +60,44 @@ extension Amazon.S3.Listing.Results: Coding {
     }
 
     public func serialize(_ output: Amazon.S3.Listing.Page, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
-        var text = "<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">"
-        text += "<IsTruncated>" + (output.next == nil ? "false" : "true") + "</IsTruncated>"
-        if let next = output.next { text += "<NextContinuationToken>" + Amazon.S3.Upload.escaped(next) + "</NextContinuationToken>" }
+        var document = Amazon.S3.Document(capacity: Self.capacity(of: output))
+        document.write("<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">")
+        document.write("<IsTruncated>")
+        document.write(output.next == nil ? "false" : "true")
+        document.write("</IsTruncated>")
+        if let next = output.next {
+            document.write("<NextContinuationToken>")
+            Amazon.S3.Upload.escape(next, into: &document)
+            document.write("</NextContinuationToken>")
+        }
         for entry in output.entries {
-            text += "<Contents><Key>" + Amazon.S3.Upload.escaped(entry.key.description) + "</Key><LastModified>"
-            text += Amazon.Signature.Moment(epoch: .seconds(entry.modified.seconds)).extended
-            text += "</LastModified><ETag>" + Amazon.S3.Upload.escaped(entry.tag) + "</ETag><Size>" + entry.size.description + "</Size></Contents>"
+            document.write("<Contents><Key>")
+            Amazon.S3.Upload.escape(entry.key.description, into: &document)
+            document.write("</Key><LastModified>")
+            document.write(Amazon.Signature.Moment(epoch: .seconds(entry.modified.seconds)).extended)
+            document.write("</LastModified><ETag>")
+            Amazon.S3.Upload.escape(entry.tag, into: &document)
+            document.write("</ETag><Size>")
+            document.write(entry.size.description)
+            document.write("</Size></Contents>")
         }
         for prefix in output.prefixes {
-            text += "<CommonPrefixes><Prefix>" + Amazon.S3.Upload.escaped(prefix) + "</Prefix></CommonPrefixes>"
+            document.write("<CommonPrefixes><Prefix>")
+            Amazon.S3.Upload.escape(prefix, into: &document)
+            document.write("</Prefix></CommonPrefixes>")
         }
-        text += "</ListBucketResult>"
+        document.write("</ListBucketResult>")
         buffer.status = .ok
         buffer.headers.remove(.contentType)
         buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/xml")))
-        buffer.content = text.utf8.map(Byte.init(bitPattern:))
+        buffer.content = document.bytes
+    }
+
+    private static func capacity(of page: Amazon.S3.Listing.Page) -> Int {
+        var capacity = 160 + 6 * (page.next?.utf8.count ?? 0)
+        for entry in page.entries { capacity += 160 + 6 * (entry.key.description.utf8.count + entry.tag.utf8.count) }
+        for prefix in page.prefixes { capacity += 64 + 6 * prefix.utf8.count }
+        return capacity
     }
 
     static func instant(_ text: String) throws(HTTP.Router.Error) -> Time.Instant {

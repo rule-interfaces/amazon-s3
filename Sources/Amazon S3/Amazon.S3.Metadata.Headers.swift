@@ -13,6 +13,11 @@ extension Amazon.S3.Metadata {
 }
 
 extension Amazon.S3.Metadata.Headers {
+    private static func set(_ name: IETF.RFC.`9110`.Field.Name, to value: String, in response: inout HTTP.Router.Response) {
+        response.headers.remove(name)
+        response.headers.append(HTTP.Field(name: name, value: .init(unchecked: value)))
+    }
+
     static var prefix: String { "x-amz-meta-" }
 
     static var length: IETF.RFC.`9110`.Field.Name { .init(unchecked: "Content-Length") }
@@ -58,15 +63,13 @@ extension Amazon.S3.Metadata.Headers: Coding {
 
     public func serialize(_ output: Amazon.S3.Metadata, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
         let date = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Int(output.modified.seconds)).description
-        var fields = [(Self.length, output.size.description), (Amazon.S3.Upload.Receipt.field, output.tag), (Self.modified, date)]
-        if let type = output.type { fields.append((.contentType, type)) }
-        for (name, value) in output.user.sorted(by: { $0.key < $1.key }) {
-            fields.append((IETF.RFC.`9110`.Field.Name(unchecked: Self.prefix + name), value))
-        }
         buffer.status = .ok
-        for (name, value) in fields {
-            buffer.headers.remove(name)
-            buffer.headers.append(HTTP.Field(name: name, value: .init(unchecked: value)))
+        Self.set(Self.length, to: output.size.description, in: &buffer)
+        Self.set(Amazon.S3.Upload.Receipt.field, to: output.tag, in: &buffer)
+        Self.set(Self.modified, to: date, in: &buffer)
+        if let type = output.type { Self.set(.contentType, to: type, in: &buffer) }
+        for (name, value) in output.user.sorted(by: { $0.key < $1.key }) {
+            Self.set(IETF.RFC.`9110`.Field.Name(unchecked: Self.prefix + name), to: value, in: &buffer)
         }
         buffer.content = nil
     }

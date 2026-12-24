@@ -34,13 +34,16 @@ extension Amazon.S3.Upload.Initiation: Coding {
     }
 
     public func serialize(_ output: Amazon.S3.Upload, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
-        let text =
-            "<InitiateMultipartUploadResult><Key>" + Amazon.S3.Upload.escaped(output.key) + "</Key><UploadId>"
-            + Amazon.S3.Upload.escaped(output.id) + "</UploadId></InitiateMultipartUploadResult>"
+        var document = Amazon.S3.Document(capacity: 128 + 6 * (output.key.utf8.count + output.id.utf8.count))
+        document.write("<InitiateMultipartUploadResult><Key>")
+        Amazon.S3.Upload.escape(output.key, into: &document)
+        document.write("</Key><UploadId>")
+        Amazon.S3.Upload.escape(output.id, into: &document)
+        document.write("</UploadId></InitiateMultipartUploadResult>")
         buffer.status = .ok
         buffer.headers.remove(.contentType)
         buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/xml")))
-        buffer.content = text.utf8.map(Byte.init(bitPattern:))
+        buffer.content = document.bytes
     }
 }
 
