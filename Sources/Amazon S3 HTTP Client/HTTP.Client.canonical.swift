@@ -16,7 +16,7 @@
             prepared { request throws(HTTP.Client.Error) in
                 guard case .resource(let uri) = request.target, let base = uri.base, let scheme = uri.scheme else { throw .malformed }
                 let authority = String(base.value.dropFirst(scheme.value.count + 3))
-                let path = Self.canonical(path: uri.path?.segments ?? [])
+                let path = Amazon.Signature.Path(Self.canonical(path: uri.path?.segments ?? []))
                 let query: [Amazon.Signature.Pair] = (uri.query?.description ?? "").split(separator: "&").map { pair in
                     let parts = pair.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
                     return Amazon.Signature.Pair(Self.decoded(parts[0]), parts.count > 1 ? Self.decoded(parts[1]) : "")
@@ -37,7 +37,7 @@
                 let authorization = Amazon.Signature.authorization(of: canonical, at: moment, region: region, service: service, credential: credential)
                 signed.headers.append(IETF.RFC.`9110`.Field(name: .init(unchecked: "Authorization"), value: .init(unchecked: authorization)))
                 let parameters = query.map { Amazon.Signature.escaped($0.name, slash: .escaped) + "=" + Amazon.Signature.escaped($0.value, slash: .escaped) }
-                let address = base.value + Amazon.Signature.escaped(path, slash: .kept) + (parameters.isEmpty ? "" : "?" + parameters.joined(separator: "&"))
+                let address = base.value + Amazon.Signature.escaped(path.text, slash: .kept) + (parameters.isEmpty ? "" : "?" + parameters.joined(separator: "&"))
                 signed.target = .resource(IETF.RFC.`3986`.URI(unchecked: address))
                 return signed
             }

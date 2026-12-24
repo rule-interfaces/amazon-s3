@@ -18,7 +18,7 @@ extension Amazon.S3 {
             credential: Amazon.Signature.Credential
         ) {
             let scope = Amazon.Signature.Scope(moment: moment, region: bucket.region, service: Amazon.S3.service)
-            let holder = credential.id + "/" + scope.path
+            let holder = credential.id + "/" + scope.description
             let quoted = Self.quoted
             var conditions: [String] = [
                 "{\"bucket\":" + quoted(bucket.name) + "}",

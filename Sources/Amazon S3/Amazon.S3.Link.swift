@@ -13,7 +13,7 @@ extension Amazon.S3 {
             credential: Amazon.Signature.Credential
         ) {
             let scope = Amazon.Signature.Scope(moment: moment, region: bucket.region, service: Amazon.S3.service)
-            let path = "/" + key
+            let path = Amazon.Signature.Path("/" + key)
             let query = Amazon.Signature.query(lasting: duration, in: scope, credential: credential)
             let request = Amazon.Signature.Request(
                 method: "GET",
@@ -26,7 +26,7 @@ extension Amazon.S3 {
             let parameters: [String] = (query + [.init("X-Amz-Signature", signature)]).map {
                 Amazon.Signature.escaped($0.name, slash: .escaped) + "=" + Amazon.Signature.escaped($0.value, slash: .escaped)
             }
-            address = bucket.address + Amazon.Signature.escaped(path, slash: .kept) + "?" + parameters.joined(separator: "&")
+            address = bucket.address + Amazon.Signature.escaped(path.text, slash: .kept) + "?" + parameters.joined(separator: "&")
         }
     }
 }
