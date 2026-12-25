@@ -16,7 +16,7 @@
             prepared { request throws(HTTP.Client.Error) in
                 guard case .resource(let uri) = request.target, let base = uri.base, let scheme = uri.scheme else { throw .malformed }
                 let authority = String(base.value.dropFirst(scheme.value.count + 3))
-                let path = Amazon.Signature.Path(Self.canonical(path: uri.path?.segments ?? []))
+                let path = Amazon.Signature.Path(Self.canonical(path: uri.path.segments))
                 let query: [Amazon.Signature.Pair] = (uri.query?.description ?? "").split(separator: "&").map { pair in
                     let parts = pair.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
                     return Amazon.Signature.Pair(Self.decoded(parts[0]), parts.count > 1 ? Self.decoded(parts[1]) : "")
