@@ -17,11 +17,15 @@ let package = Package(
         .library(name: "Amazon S3 Test Support", targets: ["Amazon S3 Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Amazon S3 HTTP Client: the bucket's origin and Signature Version 4 over http-client")
+        .trait(name: "HTTPClient", description: "Amazon S3 HTTP Client: the bucket's origin over an http-client that signs")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/amazon-publications", branch: "main"),
-        .package(url: "https://github.com/rule-codes/amazon-signature", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/amazon-signature",
+            branch: "main",
+            traits: [.trait(name: "HTTPClient", condition: .when(traits: ["HTTPClient"]))]
+        ),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "Either"]),
@@ -75,11 +79,10 @@ let package = Package(
             dependencies: [
                 .target(name: "Amazon S3"),
                 .product(name: "Amazon Signature", package: "amazon-signature", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Amazon Signature HTTP Client", package: "amazon-signature", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "Byte", package: "byte", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
         .target(

@@ -7,7 +7,6 @@
     import HTTP_Client
     import HTTP_Client_Interface
     import IETF_RFC_1123
-    import IETF_RFC_3986
     import IETF_RFC_9110
     import Synchronization
     import Testing
@@ -23,11 +22,6 @@
             var address: String
             var range: String?
             var signed: Bool
-        }
-
-        actor Address {
-            var sent = ""
-            func record(_ address: String) { sent = address }
         }
 
         struct Answer: Sendable {
@@ -75,18 +69,6 @@
                     )
                 )
             }
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `a signed request to an address without a path is sent to the root`() async throws {
-            let address = Address()
-            let transport = HTTP.Client { request throws(HTTP.Client.Error) in
-                await address.record(request.target.reference ?? "")
-                return IETF.RFC.`9110`.Message.Response(status: .init(200))
-            }
-            let client = transport.signed(by: .init(id: "key", secret: "secret"), region: "us-east-1", service: "s3", now: { 1_369_353_600 })
-            _ = try await client.send(.init(method: .get, target: .resource(IETF.RFC.`3986`.URI(unchecked: "https://store.example"))))
-            #expect(await address.sent == "https://store.example/")
         }
 
         @Test(.timeLimit(.minutes(1)))
@@ -160,22 +142,6 @@
                 script.seen.withLock { $0.first }
                     == Seen(method: "GET", address: "https://films.store.example/?list-type=2&prefix=a%20%26%20&delimiter=%2F&max-keys=2", range: nil, signed: true)
             )
-        }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `a temporary credential's token is sent and signed with every request`() async throws {
-            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
-            let held = Mutex<[HTTP.Router.Request]>([])
-            let transport = HTTP.Client { request throws(HTTP.Client.Error) in
-                held.withLock { $0.append(request) }
-                return IETF.RFC.`9110`.Message.Response(status: .init(200))
-            }
-            let client = transport.signed(by: .init(id: "key", secret: "secret", token: "to/ken+="), region: "us-east-1", service: "s3", now: { 1_369_353_600 })
-            _ = try await client.send(.init(method: .get, target: .resource(IETF.RFC.`3986`.URI(unchecked: "https://store.example/k"))))
-
-            let request = try #require(held.withLock { $0.first })
-            #expect(request.headers[.init(unchecked: "x-amz-security-token")].first?.text == "to/ken+=")
-            #expect(request.headers[.authorization].first?.text.contains("SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-security-token,") == true)
         }
 
         @Test(.timeLimit(.minutes(1)))

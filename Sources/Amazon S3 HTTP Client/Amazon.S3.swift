@@ -1,6 +1,7 @@
 #if HTTPClient
     public import Amazon_S3
     public import Amazon_Signature
+    import Amazon_Signature_HTTP_Client
     public import HTTP
     public import HTTP_Client
     import IETF_RFC_3986
