@@ -42,11 +42,13 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
             name: "Amazon S3",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "Amazon", package: "amazon"),
                 .product(name: "Amazon Signature", package: "amazon-signature"),
                 .product(name: "Interface", package: "interface"),
