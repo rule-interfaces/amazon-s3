@@ -20,7 +20,7 @@ let package = Package(
         .trait(name: "HTTPClient", description: "Amazon S3 HTTP Client: the bucket's origin and Signature Version 4 over http-client")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/amazon", branch: "main"),
+        .package(url: "https://github.com/rule-codes/amazon-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/amazon-signature", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
@@ -49,7 +49,7 @@ let package = Package(
             name: "Amazon S3",
             dependencies: [
                 .product(name: "Product Macro", package: "product"),
-                .product(name: "Amazon", package: "amazon"),
+                .product(name: "Amazon", package: "amazon-publications"),
                 .product(name: "Amazon Signature", package: "amazon-signature"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
