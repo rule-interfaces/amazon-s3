@@ -1,9 +1,8 @@
 public import Cardinal
-public import IETF_RFC_9110
 public import Ordinal
 
 extension Amazon.S3 {
-    @frozen public struct Range: Hashable {
+    @frozen public struct Range: Hashable, Sendable {
         public let offset: Ordinal
         public let count: Cardinal
 
@@ -12,10 +11,6 @@ extension Amazon.S3 {
             self.count = count
         }
     }
-}
-
-extension Amazon.S3.Range {
-    public static var field: IETF.RFC.`9110`.Field.Name { .init(unchecked: "Range") }
 }
 
 extension Amazon.S3.Range: LosslessStringConvertible {

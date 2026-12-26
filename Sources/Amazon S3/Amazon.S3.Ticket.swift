@@ -4,24 +4,25 @@ public import Cardinal
 import IETF_RFC_4648
 
 extension Amazon.S3 {
-    public struct Ticket: Sendable, Equatable {
+    public struct Ticket: Hashable, Sendable {
         public let address: String
         public let fields: [Amazon.Signature.Pair]
 
         public init(
             for key: String,
             size: Cardinal,
-            in bucket: Bucket,
+            in bucket: String,
+            of address: Address,
             redirect: String,
             expiry: Amazon.Signature.Moment,
             at moment: Amazon.Signature.Moment,
             credential: Amazon.Signature.Credential
         ) {
-            let scope = Amazon.Signature.Scope(moment: moment, region: bucket.region, service: Amazon.S3.service)
+            let scope = Amazon.Signature.Scope(moment: moment, region: address.region, service: Amazon.S3.service)
             let holder = credential.id + "/" + scope.description
             let quoted = Self.quoted
             var conditions: [String] = [
-                "{\"bucket\":" + quoted(bucket.name) + "}",
+                "{\"bucket\":" + quoted(bucket) + "}",
                 "{\"key\":" + quoted(key) + "}",
                 "{\"success_action_redirect\":" + quoted(redirect) + "}",
                 "[\"content-length-range\",\(size),\(size)]",
@@ -32,7 +33,7 @@ extension Amazon.S3 {
             if let token = credential.token { conditions.append("{\"x-amz-security-token\":" + quoted(token) + "}") }
             let text = "{\"expiration\":" + quoted(expiry.extended) + ",\"conditions\":[" + conditions.joined(separator: ",") + "]}"
             let policy = IETF.RFC.`4648`.Base64.Encoder()(text.utf8.map { Byte($0) })
-            address = bucket.address + "/"
+            self.address = "https://" + address.authority(of: bucket) + (address.holds(bucket) ? "/" : "/" + Amazon.Signature.escaped(bucket, slash: .escaped))
             var fields: [Amazon.Signature.Pair] = [
                 .init("key", key),
                 .init("success_action_redirect", redirect),
@@ -67,5 +68,3 @@ extension Amazon.S3.Ticket {
         return result + "\""
     }
 }
-
-extension Amazon.S3.Ticket: Swift.Hashable {}
