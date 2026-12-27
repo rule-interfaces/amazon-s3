@@ -103,9 +103,20 @@ extension `Amazon.S3 Tests` {
     @Test
     func `a range is read from and written as the places of its first and last byte`() {
         #expect(Amazon.S3.Range("bytes=0-9") == Amazon.S3.Range(offset: 0, count: 10))
-        #expect(Amazon.S3.Range(offset: 5, count: 10).description == "bytes=5-14")
+        #expect(Amazon.S3.Range(offset: 5, count: 10)?.description == "bytes=5-14")
         #expect(Amazon.S3.Range("bytes=9-0") == nil)
         #expect(Amazon.S3.Range("0-9") == nil)
+    }
+
+    @Test
+    func `a range holds a byte, and its last byte has a place that a number can hold`() {
+        let last = Ordinal(UInt.max)
+        #expect(Amazon.S3.Range(offset: 0, count: 0) == nil)
+        #expect(Amazon.S3.Range(offset: last, count: 1)?.description == "bytes=\(UInt.max)-\(UInt.max)")
+        #expect(Amazon.S3.Range(offset: last, count: 2) == nil)
+        #expect(Amazon.S3.Range(offset: 0, count: .max)?.description == "bytes=0-\(UInt.max - 1)")
+        #expect(Amazon.S3.Range("bytes=1-\(UInt.max)") == Amazon.S3.Range(offset: 1, count: .max))
+        #expect(Amazon.S3.Range("bytes=0-\(UInt.max)") == nil)
     }
 
     @Test

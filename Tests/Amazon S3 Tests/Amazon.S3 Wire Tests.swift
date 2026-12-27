@@ -154,7 +154,7 @@
         func `a range is the body of a 206, and any other success is unreadable`() async throws {
             let script = Script([Answer(status: 206, body: [1, 2, 3]), Answer(status: 200, body: [1, 2, 3])])
             let s3 = try script.api()
-            let range = Amazon.S3.Range(offset: 5, count: 3)
+            let range = try #require(Amazon.S3.Range(offset: 5, count: 3))
             #expect(try await s3.slice(bucket: "films", key: "k", range: range).map(\.bitPattern) == [1, 2, 3])
             await #expect(throws: Amazon.S3.Failure.unreadable) { try await s3.slice(bucket: "films", key: "k", range: range) }
             #expect(script.seen.withLock { $0.first } == Seen(method: "GET", address: "https://films.store.example/k?x-id=GetObject", range: "bytes=5-7", signed: true))
