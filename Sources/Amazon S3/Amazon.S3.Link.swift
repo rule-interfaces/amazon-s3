@@ -2,7 +2,7 @@ public import Amazon_Signature
 
 extension Amazon.S3 {
     @frozen
-    public struct Link: Hashable, Sendable {
+    public struct Link: Hashable {
         public let address: String
 
         public init(

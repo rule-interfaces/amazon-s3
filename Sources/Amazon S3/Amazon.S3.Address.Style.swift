@@ -1,5 +1,5 @@
 extension Amazon.S3.Address {
-    @frozen public enum Style: Hashable, Sendable {
+    @frozen public enum Style: Hashable {
         case bucket
         case path
     }

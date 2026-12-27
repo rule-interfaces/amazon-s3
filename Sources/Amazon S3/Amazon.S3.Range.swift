@@ -2,7 +2,7 @@ public import Cardinal
 public import Ordinal
 
 extension Amazon.S3 {
-    @frozen public struct Range: Hashable, Sendable {
+    @frozen public struct Range: Hashable {
         public let offset: Ordinal
         public let count: Cardinal
 

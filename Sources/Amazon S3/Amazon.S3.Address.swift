@@ -1,7 +1,7 @@
 public import IETF_RFC_1123
 
 extension Amazon.S3 {
-    @frozen public struct Address: Hashable, Sendable {
+    @frozen public struct Address: Hashable {
         public let host: IETF.RFC.`1123`.Domain
         public let region: String
         public let style: Style

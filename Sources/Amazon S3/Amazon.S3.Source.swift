@@ -1,7 +1,7 @@
 import IETF_RFC_3986
 
 extension Amazon.S3 {
-    @frozen public struct Source: Hashable, Sendable {
+    @frozen public struct Source: Hashable {
         public let bucket: String
         public let key: String
         public let versionId: String?
