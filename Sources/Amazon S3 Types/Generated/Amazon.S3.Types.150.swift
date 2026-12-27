@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -51,13 +52,13 @@ extension Amazon.S3.Transition {
         .init(
             read: { (xml: XML) throws(XML.Error) in
                 Self(
-                    date: try XML.Member("Date", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
+                    date: try XML.Member("Date", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
                     days: try XML.Member("Days", Int32.markup).optional(in: xml),
                     storageClass: try XML.Member("StorageClass", Amazon.S3.Transition.StorageClass.markup).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
-                try XML.Member("Date", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.date, into: &xml)
+                try XML.Member("Date", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.date, into: &xml)
                 try XML.Member("Days", Int32.markup).write(value.days, into: &xml)
                 try XML.Member("StorageClass", Amazon.S3.Transition.StorageClass.markup).write(value.storageClass, into: &xml)
             }

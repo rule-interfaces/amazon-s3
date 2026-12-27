@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -150,7 +151,7 @@ extension Amazon.S3.Object {
             read: { (xml: XML) throws(XML.Error) in
                 Self(
                     key: try XML.Member("Key", String.markup).optional(in: xml),
-                    lastModified: try XML.Member("LastModified", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
+                    lastModified: try XML.Member("LastModified", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
                     eTag: try XML.Member("ETag", String.markup).optional(in: xml),
                     checksumAlgorithm: try XML.Member(each: "ChecksumAlgorithm", Amazon.S3.Object.ChecksumAlgorithm.markup).optional(in: xml),
                     checksumType: try XML.Member("ChecksumType", Amazon.S3.Object.ChecksumType.markup).optional(in: xml),
@@ -162,7 +163,7 @@ extension Amazon.S3.Object {
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
                 try XML.Member("Key", String.markup).write(value.key, into: &xml)
-                try XML.Member("LastModified", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.lastModified, into: &xml)
+                try XML.Member("LastModified", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.lastModified, into: &xml)
                 try XML.Member("ETag", String.markup).write(value.eTag, into: &xml)
                 try XML.Member(each: "ChecksumAlgorithm", Amazon.S3.Object.ChecksumAlgorithm.markup).write(value.checksumAlgorithm, into: &xml)
                 try XML.Member("ChecksumType", Amazon.S3.Object.ChecksumType.markup).write(value.checksumType, into: &xml)

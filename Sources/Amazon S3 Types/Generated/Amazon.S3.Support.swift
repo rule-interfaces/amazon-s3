@@ -1,61 +1,81 @@
-public import Form
-public import XML
-
 extension Amazon.S3 {
     public static func origin(region: String = "us-east-1") -> String {
-        "https://s3.\(region).amazonaws.com"
+        var address = ""
+        address.reserveCapacity(25 + region.utf8.count)
+        address += "https://s3."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 
     public static func dualStackOrigin(region: String = "us-east-1") -> String {
-        "https://s3.dualstack.\(region).amazonaws.com"
+        var address = ""
+        address.reserveCapacity(35 + region.utf8.count)
+        address += "https://s3.dualstack."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 
     public static func fipsOrigin(region: String = "us-east-1") -> String {
-        "https://s3-fips.\(region).amazonaws.com"
+        var address = ""
+        address.reserveCapacity(30 + region.utf8.count)
+        address += "https://s3-fips."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 
     public static func fipsDualStackOrigin(region: String = "us-east-1") -> String {
-        "https://s3-fips.dualstack.\(region).amazonaws.com"
+        var address = ""
+        address.reserveCapacity(40 + region.utf8.count)
+        address += "https://s3-fips.dualstack."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 
     public static func bucketOrigin(bucket: String, region: String = "us-east-1") -> String {
-        "https://\(bucket).s3.\(region).amazonaws.com"
+        var address = ""
+        address.reserveCapacity(26 + bucket.utf8.count + region.utf8.count)
+        address += "https://"
+        address += bucket
+        address += ".s3."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 
     public static func bucketDualStackOrigin(bucket: String, region: String = "us-east-1") -> String {
-        "https://\(bucket).s3.dualstack.\(region).amazonaws.com"
+        var address = ""
+        address.reserveCapacity(36 + bucket.utf8.count + region.utf8.count)
+        address += "https://"
+        address += bucket
+        address += ".s3.dualstack."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 
     public static func bucketFipsOrigin(bucket: String, region: String = "us-east-1") -> String {
-        "https://\(bucket).s3-fips.\(region).amazonaws.com"
+        var address = ""
+        address.reserveCapacity(31 + bucket.utf8.count + region.utf8.count)
+        address += "https://"
+        address += bucket
+        address += ".s3-fips."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 
     public static func bucketFipsDualStackOrigin(bucket: String, region: String = "us-east-1") -> String {
-        "https://\(bucket).s3-fips.dualstack.\(region).amazonaws.com"
-    }
-}
-
-extension Amazon.S3 {
-    public static func markup<Value: Form.Coded & Sendable>(of _: Value.Type) -> XML.Coder<Value> {
-        .init(
-            text: { (text: String) throws(XML.Error) in
-                var node = Form.Node.value(text)
-                do throws(Form.Error) {
-                    return try Value.fields.parse(&node)
-                } catch {
-                    throw .typeMismatch(expected: "\(Value.self)", got: text)
-                }
-            },
-            write: { (value: Value) throws(XML.Error) in
-                var node = Form.Node.empty
-                do throws(Form.Error) {
-                    try Value.fields.serialize(value, into: &node)
-                } catch {
-                    throw .typeMismatch(expected: "\(Value.self)", got: "a value that has no text")
-                }
-                guard case .value(let text) = node else { return "" }
-                return text
-            }
-        )
+        var address = ""
+        address.reserveCapacity(41 + bucket.utf8.count + region.utf8.count)
+        address += "https://"
+        address += bucket
+        address += ".s3-fips.dualstack."
+        address += region
+        address += ".amazonaws.com"
+        return address
     }
 }

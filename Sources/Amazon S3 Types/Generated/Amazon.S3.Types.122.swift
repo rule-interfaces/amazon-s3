@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -116,7 +117,7 @@ extension Amazon.S3.ObjectVersion {
                     key: try XML.Member("Key", String.markup).optional(in: xml),
                     versionId: try XML.Member("VersionId", String.markup).optional(in: xml),
                     isLatest: try XML.Member("IsLatest", Bool.markup).optional(in: xml),
-                    lastModified: try XML.Member("LastModified", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
+                    lastModified: try XML.Member("LastModified", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
                     owner: try XML.Member("Owner", Amazon.S3.Owner.markup).optional(in: xml),
                     restoreStatus: try XML.Member("RestoreStatus", Amazon.S3.RestoreStatus.markup).optional(in: xml)
                 )
@@ -130,7 +131,7 @@ extension Amazon.S3.ObjectVersion {
                 try XML.Member("Key", String.markup).write(value.key, into: &xml)
                 try XML.Member("VersionId", String.markup).write(value.versionId, into: &xml)
                 try XML.Member("IsLatest", Bool.markup).write(value.isLatest, into: &xml)
-                try XML.Member("LastModified", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.lastModified, into: &xml)
+                try XML.Member("LastModified", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.lastModified, into: &xml)
                 try XML.Member("Owner", Amazon.S3.Owner.markup).write(value.owner, into: &xml)
                 try XML.Member("RestoreStatus", Amazon.S3.RestoreStatus.markup).write(value.restoreStatus, into: &xml)
             }

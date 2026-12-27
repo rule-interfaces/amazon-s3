@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -151,7 +152,7 @@ extension Amazon.S3.MultipartUpload {
                 Self(
                     uploadId: try XML.Member("UploadId", String.markup).optional(in: xml),
                     key: try XML.Member("Key", String.markup).optional(in: xml),
-                    initiated: try XML.Member("Initiated", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
+                    initiated: try XML.Member("Initiated", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
                     storageClass: try XML.Member("StorageClass", Amazon.S3.MultipartUpload.StorageClass.markup).optional(in: xml),
                     owner: try XML.Member("Owner", Amazon.S3.Owner.markup).optional(in: xml),
                     initiator: try XML.Member("Initiator", Amazon.S3.Initiator.markup).optional(in: xml),
@@ -163,7 +164,7 @@ extension Amazon.S3.MultipartUpload {
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
                 try XML.Member("UploadId", String.markup).write(value.uploadId, into: &xml)
                 try XML.Member("Key", String.markup).write(value.key, into: &xml)
-                try XML.Member("Initiated", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.initiated, into: &xml)
+                try XML.Member("Initiated", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.initiated, into: &xml)
                 try XML.Member("StorageClass", Amazon.S3.MultipartUpload.StorageClass.markup).write(value.storageClass, into: &xml)
                 try XML.Member("Owner", Amazon.S3.Owner.markup).write(value.owner, into: &xml)
                 try XML.Member("Initiator", Amazon.S3.Initiator.markup).write(value.initiator, into: &xml)

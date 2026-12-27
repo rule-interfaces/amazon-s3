@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -27,14 +28,14 @@ extension Amazon.S3.SessionCredentials {
                     accessKeyId: try XML.Member("AccessKeyId", String.markup).required(in: xml),
                     secretAccessKey: try XML.Member("SecretAccessKey", String.markup).required(in: xml),
                     sessionToken: try XML.Member("SessionToken", String.markup).required(in: xml),
-                    expiration: try XML.Member("Expiration", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).required(in: xml)
+                    expiration: try XML.Member("Expiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).required(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
                 try XML.Member("AccessKeyId", String.markup).write(value.accessKeyId, into: &xml)
                 try XML.Member("SecretAccessKey", String.markup).write(value.secretAccessKey, into: &xml)
                 try XML.Member("SessionToken", String.markup).write(value.sessionToken, into: &xml)
-                try XML.Member("Expiration", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.expiration, into: &xml)
+                try XML.Member("Expiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.expiration, into: &xml)
             }
         )
     }

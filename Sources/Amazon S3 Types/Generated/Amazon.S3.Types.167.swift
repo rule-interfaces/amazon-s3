@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -21,12 +22,12 @@ extension Amazon.S3.RestoreStatus {
             read: { (xml: XML) throws(XML.Error) in
                 Self(
                     isRestoreInProgress: try XML.Member("IsRestoreInProgress", Bool.markup).optional(in: xml),
-                    restoreExpiryDate: try XML.Member("RestoreExpiryDate", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml)
+                    restoreExpiryDate: try XML.Member("RestoreExpiryDate", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
                 try XML.Member("IsRestoreInProgress", Bool.markup).write(value.isRestoreInProgress, into: &xml)
-                try XML.Member("RestoreExpiryDate", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.restoreExpiryDate, into: &xml)
+                try XML.Member("RestoreExpiryDate", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.restoreExpiryDate, into: &xml)
             }
         )
     }

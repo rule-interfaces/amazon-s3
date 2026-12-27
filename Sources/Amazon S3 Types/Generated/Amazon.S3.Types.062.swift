@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -72,14 +73,14 @@ extension Amazon.S3.ObjectLockRetention {
             read: { (xml: XML) throws(XML.Error) in
                 Self(
                     mode: try XML.Member("Mode", Amazon.S3.ObjectLockRetention.Mode.markup).optional(in: xml),
-                    retainUntilDate: try XML.Member("RetainUntilDate", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
+                    retainUntilDate: try XML.Member("RetainUntilDate", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
                     eventHold: try XML.Member("EventHold", Amazon.S3.ObjectLockRetention.EventHold.markup).optional(in: xml),
                     eventHoldDuration: try XML.Member("EventHoldDuration", Amazon.S3.EventHoldDuration.markup).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
                 try XML.Member("Mode", Amazon.S3.ObjectLockRetention.Mode.markup).write(value.mode, into: &xml)
-                try XML.Member("RetainUntilDate", Amazon.S3.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.retainUntilDate, into: &xml)
+                try XML.Member("RetainUntilDate", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.retainUntilDate, into: &xml)
                 try XML.Member("EventHold", Amazon.S3.ObjectLockRetention.EventHold.markup).write(value.eventHold, into: &xml)
                 try XML.Member("EventHoldDuration", Amazon.S3.EventHoldDuration.markup).write(value.eventHoldDuration, into: &xml)
             }
