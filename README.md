@@ -1,10 +1,12 @@
 # amazon-s3
 
+An unofficial interface for the Amazon API. Not affiliated with or endorsed by Amazon.
+
 Amazon S3's API as one typed interface: each call is one value, printed as a signed request and read back.
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -23,10 +25,6 @@ Module `Either` here has the same name as the one of pointfreeco/swift-prelude; 
 
 Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
 
-Module `Lazy` here has the same name as the one of guillermomuntaner/Burritos; to use both, write:
-
-`.product(name: "Burritos", package: "Burritos", moduleAliases: ["Lazy": "BurritosLazy"])`
-
 Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
 
 `.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
@@ -40,6 +38,8 @@ Module `Storage` here has the same name as the one of supabase/supabase-swift; t
 Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
+Module `XML` here has the same name as the one of apple/swift-mmio, and no alias is known to build both into one app.
 
 ## Products
 
@@ -60,128 +60,935 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - watchOS 27
 - visionOS 27
 
+## Interface
+
+### Amazon_S3
+
+- `Amazon.S3.API` (typealias)
+- `Amazon.S3.Address` (struct)
+- `Amazon.S3.Address.Style` (enum)
+- `Amazon.S3.Link` (struct)
+- `Amazon.S3.Path` (struct)
+- `Amazon.S3.Path.Bucket` (struct)
+- `Amazon.S3.Path.Object` (struct)
+- `Amazon.S3.Path.ObjectLambda` (struct)
+- `Amazon.S3.Range` (struct)
+- `Amazon.S3.Source` (struct)
+- `Amazon.S3.Ticket` (struct)
+- `Amazon.S3.Upload` (struct)
+- `AmazonS3Contracts` (enum)
+- `AmazonS3Contracts.API` (struct)
+- `AmazonS3Contracts.API.Interface` (protocol)
+- `AmazonS3Contracts.API.ObjectLambda` (typealias)
+- `AmazonS3Contracts.API.Reply` (enum)
+- `AmazonS3Contracts.API.Reply.AbortMultipartUploadHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.AbortMultipartUploadHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.CompleteMultipartUploadHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.CompleteMultipartUploadHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.CompleteMultipartUploadHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.CopyObjectHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.CopyObjectHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.CopyObjectHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.CreateBucketHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.CreateBucketHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.CreateMultipartUploadHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.CreateMultipartUploadHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.CreateMultipartUploadHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts.API.Reply.CreateMultipartUploadHeaders.Values.ChecksumType` (enum)
+- `AmazonS3Contracts.API.Reply.CreateMultipartUploadHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.CreateSessionHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.CreateSessionHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.CreateSessionHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.DeleteObjectAnnotationHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.DeleteObjectAnnotationHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.DeleteObjectHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.DeleteObjectHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.DeleteObjectTaggingHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.DeleteObjectTaggingHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.DeleteObjectsHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.DeleteObjectsHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetBucketAccelerateConfigurationHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.GetBucketAccelerateConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetBucketLifecycleConfigurationHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.GetBucketLifecycleConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetBucketLifecycleConfigurationHeaders.Values.TransitionDefaultMinimumObjectSize` (enum)
+- `AmazonS3Contracts.API.Reply.GetBucketLocation` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectAclHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectAclHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectAnnotationHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectAnnotationHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectAnnotationHeaders.Values.ChecksumType` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectAnnotationHeaders.Values.ReplicationStatus` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectAnnotationHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectAttributesHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectAttributesHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectHeaders.Values.ChecksumType` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectHeaders.Values.ObjectLockEventHold` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectHeaders.Values.ObjectLockLegalHoldStatus` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectHeaders.Values.ObjectLockMode` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectHeaders.Values.ReplicationStatus` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectHeaders.Values.StorageClass` (enum)
+- `AmazonS3Contracts.API.Reply.GetObjectTaggingHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectTaggingHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectTorrentHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.GetObjectTorrentHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetPartHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.GetPartHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.GetPartHeaders.Values.MultipartUploadStatus` (enum)
+- `AmazonS3Contracts.API.Reply.GetPartHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.GetPartHeaders.Values.StorageClass` (enum)
+- `AmazonS3Contracts.API.Reply.HeadBucketHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.HeadBucketHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.HeadBucketHeaders.Values.BucketLocationType` (enum)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders.Values.ArchiveStatus` (enum)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders.Values.ChecksumType` (enum)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders.Values.ObjectLockEventHold` (enum)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders.Values.ObjectLockLegalHoldStatus` (enum)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders.Values.ObjectLockMode` (enum)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders.Values.ReplicationStatus` (enum)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.HeadObjectHeaders.Values.StorageClass` (enum)
+- `AmazonS3Contracts.API.Reply.ListMultipartUploadsHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.ListMultipartUploadsHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.ListObjectAnnotationsHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.ListObjectAnnotationsHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.ListObjectVersionsHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.ListObjectVersionsHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.ListObjectsHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.ListObjectsHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.ListObjectsV2Headers` (struct)
+- `AmazonS3Contracts.API.Reply.ListObjectsV2Headers.Values` (struct)
+- `AmazonS3Contracts.API.Reply.ListPartsHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.ListPartsHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.PutBucketLifecycleConfigurationHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.PutBucketLifecycleConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.PutBucketLifecycleConfigurationHeaders.Values.TransitionDefaultMinimumObjectSize` (enum)
+- `AmazonS3Contracts.API.Reply.PutObjectAclHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectAclHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectAnnotationHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectAnnotationHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectAnnotationHeaders.Values.ChecksumType` (enum)
+- `AmazonS3Contracts.API.Reply.PutObjectAnnotationHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.PutObjectHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectHeaders.Values.ChecksumType` (enum)
+- `AmazonS3Contracts.API.Reply.PutObjectHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.PutObjectLegalHoldHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectLegalHoldHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectLockConfigurationHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectLockConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectRetentionHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectRetentionHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectTaggingHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.PutObjectTaggingHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.RestoreObjectHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.RestoreObjectHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.UpdateObjectEncryptionHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.UpdateObjectEncryptionHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.UploadPartCopyHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.UploadPartCopyHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.UploadPartCopyHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Reply.UploadPartHeaders` (struct)
+- `AmazonS3Contracts.API.Reply.UploadPartHeaders.Values` (struct)
+- `AmazonS3Contracts.API.Reply.UploadPartHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts.API.Request` (typealias)
+- `AmazonS3Contracts.API.SelectObjectContent.Part` (typealias)
+
+### Amazon_S3_Contracts_1
+
+- `AmazonS3Contracts1` (enum)
+- `AmazonS3Contracts1.ObjectLambda` (struct)
+- `AmazonS3Contracts1.ObjectLambda.Interface` (protocol)
+- `AmazonS3Contracts1.ObjectLambda.Request` (enum)
+- `AmazonS3Contracts1.ObjectLambda.Request.WriteGetObjectResponseHeaders` (struct)
+- `AmazonS3Contracts1.ObjectLambda.Request.WriteGetObjectResponseHeaders.Values` (struct)
+- `AmazonS3Contracts1.ObjectLambda.Request.WriteGetObjectResponseHeaders.Values.ObjectLockLegalHoldStatus` (enum)
+- `AmazonS3Contracts1.ObjectLambda.Request.WriteGetObjectResponseHeaders.Values.ObjectLockMode` (enum)
+- `AmazonS3Contracts1.ObjectLambda.Request.WriteGetObjectResponseHeaders.Values.ReplicationStatus` (enum)
+- `AmazonS3Contracts1.ObjectLambda.Request.WriteGetObjectResponseHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts1.ObjectLambda.Request.WriteGetObjectResponseHeaders.Values.StorageClass` (enum)
+- `AmazonS3Contracts1.Request` (enum)
+- `AmazonS3Contracts1.Request.AbortMultipartUploadHeaders` (struct)
+- `AmazonS3Contracts1.Request.AbortMultipartUploadHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.AbortMultipartUploadQuery` (struct)
+- `AmazonS3Contracts1.Request.CompleteMultipartUploadHeaders` (struct)
+- `AmazonS3Contracts1.Request.CompleteMultipartUploadHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.CompleteMultipartUploadHeaders.Values.ChecksumType` (enum)
+- `AmazonS3Contracts1.Request.CompleteMultipartUploadQuery` (struct)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders` (struct)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.Acl` (enum)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.AnnotationDirective` (enum)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.MetadataDirective` (enum)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.ObjectLockEventHold` (enum)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.ObjectLockLegalHoldStatus` (enum)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.ObjectLockMode` (enum)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.StorageClass` (enum)
+- `AmazonS3Contracts1.Request.CopyObjectHeaders.Values.TaggingDirective` (enum)
+- `AmazonS3Contracts1.Request.CreateBucketHeaders` (struct)
+- `AmazonS3Contracts1.Request.CreateBucketHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.CreateBucketHeaders.Values.Acl` (enum)
+- `AmazonS3Contracts1.Request.CreateBucketHeaders.Values.BucketNamespace` (enum)
+- `AmazonS3Contracts1.Request.CreateBucketHeaders.Values.ObjectOwnership` (enum)
+- `AmazonS3Contracts1.Request.CreateBucketMetadataConfiguration` (struct)
+- `AmazonS3Contracts1.Request.CreateBucketMetadataConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.CreateBucketMetadataConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.CreateBucketMetadataConfigurationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.CreateBucketMetadataTableConfiguration` (struct)
+- `AmazonS3Contracts1.Request.CreateBucketMetadataTableConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.CreateBucketMetadataTableConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.CreateBucketMetadataTableConfigurationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders` (struct)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values.Acl` (enum)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values.ChecksumType` (enum)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values.ObjectLockEventHold` (enum)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values.ObjectLockLegalHoldStatus` (enum)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values.ObjectLockMode` (enum)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values.StorageClass` (enum)
+- `AmazonS3Contracts1.Request.CreateSessionHeaders` (struct)
+- `AmazonS3Contracts1.Request.CreateSessionHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.CreateSessionHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts1.Request.CreateSessionHeaders.Values.SessionMode` (enum)
+- `AmazonS3Contracts1.Request.DeleteBucketAnalyticsConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketAnalyticsConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketAnalyticsConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketCorsHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketCorsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketEncryptionHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketEncryptionHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketIntelligentTieringConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketIntelligentTieringConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketIntelligentTieringConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketInventoryConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketInventoryConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketInventoryConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketLifecycleHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketLifecycleHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketMetadataConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketMetadataConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketMetadataTableConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketMetadataTableConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketMetricsConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketMetricsConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketMetricsConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketOwnershipControlsHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketOwnershipControlsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketPolicyHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketPolicyHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketReplicationHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketReplicationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketTaggingHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketTaggingHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketWebsiteHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteBucketWebsiteHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectAnnotationHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectAnnotationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectAnnotationQuery` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectQuery` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectTaggingHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectTaggingHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectTaggingQuery` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjects` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectsHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.DeleteObjectsHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.DeletePublicAccessBlockHeaders` (struct)
+- `AmazonS3Contracts1.Request.DeletePublicAccessBlockHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketAbacHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketAbacHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketAccelerateConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketAccelerateConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketAclHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketAclHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketAnalyticsConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketAnalyticsConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketAnalyticsConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.GetBucketCorsHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketCorsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketDefaultStorageClassHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketDefaultStorageClassHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketEncryptionHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketEncryptionHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketIntelligentTieringConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketIntelligentTieringConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketIntelligentTieringConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.GetBucketInventoryConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketInventoryConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketInventoryConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.GetBucketLifecycleConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketLifecycleConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketLocationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketLocationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketLoggingHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketLoggingHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketMetadataConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketMetadataConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketMetadataTableConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketMetadataTableConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketMetricsConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketMetricsConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketMetricsConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.GetBucketNotificationConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketNotificationConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketOwnershipControlsHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketOwnershipControlsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketPolicyHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketPolicyHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketPolicyStatusHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketPolicyStatusHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketReplicationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketReplicationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketRequestPaymentHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketRequestPaymentHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketTaggingHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketTaggingHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketVersioningHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketVersioningHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetBucketWebsiteHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetBucketWebsiteHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetObjectAclHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetObjectAclHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetObjectAclQuery` (struct)
+- `AmazonS3Contracts1.Request.GetObjectAnnotationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetObjectAnnotationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetObjectAnnotationQuery` (struct)
+- `AmazonS3Contracts1.Request.GetObjectAttributesHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetObjectAttributesHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetObjectAttributesHeaders.Values.ObjectAttributes` (enum)
+- `AmazonS3Contracts1.Request.GetObjectAttributesQuery` (struct)
+- `AmazonS3Contracts1.Request.GetObjectHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetObjectHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetObjectLegalHoldHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetObjectLegalHoldHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetObjectLegalHoldQuery` (struct)
+- `AmazonS3Contracts1.Request.GetObjectLockConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetObjectLockConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetObjectQuery` (struct)
+- `AmazonS3Contracts1.Request.GetObjectRetentionHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetObjectRetentionHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetObjectRetentionQuery` (struct)
+- `AmazonS3Contracts1.Request.GetObjectTaggingHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetObjectTaggingHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetObjectTaggingQuery` (struct)
+- `AmazonS3Contracts1.Request.GetObjectTorrentHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetObjectTorrentHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetPartHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetPartHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.GetPartQuery` (struct)
+- `AmazonS3Contracts1.Request.GetPublicAccessBlockHeaders` (struct)
+- `AmazonS3Contracts1.Request.GetPublicAccessBlockHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.HeadBucketHeaders` (struct)
+- `AmazonS3Contracts1.Request.HeadBucketHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.HeadObjectHeaders` (struct)
+- `AmazonS3Contracts1.Request.HeadObjectHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.HeadObjectQuery` (struct)
+- `AmazonS3Contracts1.Request.ListBucketAnalyticsConfigurationsHeaders` (struct)
+- `AmazonS3Contracts1.Request.ListBucketAnalyticsConfigurationsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.ListBucketAnalyticsConfigurationsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListBucketIntelligentTieringConfigurationsHeaders` (struct)
+- `AmazonS3Contracts1.Request.ListBucketIntelligentTieringConfigurationsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.ListBucketIntelligentTieringConfigurationsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListBucketInventoryConfigurationsHeaders` (struct)
+- `AmazonS3Contracts1.Request.ListBucketInventoryConfigurationsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.ListBucketInventoryConfigurationsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListBucketMetricsConfigurationsHeaders` (struct)
+- `AmazonS3Contracts1.Request.ListBucketMetricsConfigurationsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.ListBucketMetricsConfigurationsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListBucketsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListDirectoryBucketsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListMultipartUploadsHeaders` (struct)
+- `AmazonS3Contracts1.Request.ListMultipartUploadsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.ListMultipartUploadsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListObjectAnnotationsHeaders` (struct)
+- `AmazonS3Contracts1.Request.ListObjectAnnotationsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.ListObjectAnnotationsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListObjectVersionsHeaders` (struct)
+- `AmazonS3Contracts1.Request.ListObjectVersionsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.ListObjectVersionsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListObjectsHeaders` (struct)
+- `AmazonS3Contracts1.Request.ListObjectsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.ListObjectsQuery` (struct)
+- `AmazonS3Contracts1.Request.ListObjectsV2Headers` (struct)
+- `AmazonS3Contracts1.Request.ListObjectsV2Headers.Values` (struct)
+- `AmazonS3Contracts1.Request.ListObjectsV2Query` (struct)
+- `AmazonS3Contracts1.Request.ListPartsHeaders` (struct)
+- `AmazonS3Contracts1.Request.ListPartsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.ListPartsQuery` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAbac` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAbac.Status` (enum)
+- `AmazonS3Contracts1.Request.PutBucketAbacHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAbacHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAbacHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketAccelerateConfiguration` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAccelerateConfiguration.Status` (enum)
+- `AmazonS3Contracts1.Request.PutBucketAccelerateConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAccelerateConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAccelerateConfigurationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketAclHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAclHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAclHeaders.Values.Acl` (enum)
+- `AmazonS3Contracts1.Request.PutBucketAclHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketAnalyticsConfiguration` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAnalyticsConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAnalyticsConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketAnalyticsConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.PutBucketCors` (struct)
+- `AmazonS3Contracts1.Request.PutBucketCorsHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketCorsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketCorsHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketDefaultStorageClass` (struct)
+- `AmazonS3Contracts1.Request.PutBucketDefaultStorageClass.DefaultStorageClass` (enum)
+- `AmazonS3Contracts1.Request.PutBucketDefaultStorageClassHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketDefaultStorageClassHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketDefaultStorageClassHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketEncryption` (struct)
+- `AmazonS3Contracts1.Request.PutBucketEncryptionHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketEncryptionHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketEncryptionHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketIntelligentTieringConfiguration` (struct)
+- `AmazonS3Contracts1.Request.PutBucketIntelligentTieringConfiguration.Status` (enum)
+- `AmazonS3Contracts1.Request.PutBucketIntelligentTieringConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketIntelligentTieringConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketIntelligentTieringConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.PutBucketInventoryConfiguration` (struct)
+- `AmazonS3Contracts1.Request.PutBucketInventoryConfiguration.IncludedObjectVersions` (enum)
+- `AmazonS3Contracts1.Request.PutBucketInventoryConfiguration.OptionalFields` (enum)
+- `AmazonS3Contracts1.Request.PutBucketInventoryConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketInventoryConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketInventoryConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.PutBucketLifecycleConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketLifecycleConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketLifecycleConfigurationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketLifecycleConfigurationHeaders.Values.TransitionDefaultMinimumObjectSize` (enum)
+- `AmazonS3Contracts1.Request.PutBucketLogging` (struct)
+- `AmazonS3Contracts1.Request.PutBucketLoggingHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketLoggingHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketLoggingHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketMetricsConfiguration` (struct)
+- `AmazonS3Contracts1.Request.PutBucketMetricsConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketMetricsConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketMetricsConfigurationQuery` (struct)
+- `AmazonS3Contracts1.Request.PutBucketNotificationConfiguration` (struct)
+- `AmazonS3Contracts1.Request.PutBucketNotificationConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketNotificationConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketOwnershipControls` (struct)
+- `AmazonS3Contracts1.Request.PutBucketOwnershipControlsHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketOwnershipControlsHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketOwnershipControlsHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketPolicyHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketPolicyHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketPolicyHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketReplication` (struct)
+- `AmazonS3Contracts1.Request.PutBucketReplicationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketReplicationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketReplicationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketRequestPayment` (struct)
+- `AmazonS3Contracts1.Request.PutBucketRequestPayment.Payer` (enum)
+- `AmazonS3Contracts1.Request.PutBucketRequestPaymentHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketRequestPaymentHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketRequestPaymentHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketTagging` (struct)
+- `AmazonS3Contracts1.Request.PutBucketTaggingHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketTaggingHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketTaggingHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketVersioning` (struct)
+- `AmazonS3Contracts1.Request.PutBucketVersioning.MFADelete` (enum)
+- `AmazonS3Contracts1.Request.PutBucketVersioning.Status` (enum)
+- `AmazonS3Contracts1.Request.PutBucketVersioningHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketVersioningHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketVersioningHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutBucketWebsite` (struct)
+- `AmazonS3Contracts1.Request.PutBucketWebsiteHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutBucketWebsiteHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutBucketWebsiteHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutObjectAclHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutObjectAclHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutObjectAclHeaders.Values.Acl` (enum)
+- `AmazonS3Contracts1.Request.PutObjectAclHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutObjectAclQuery` (struct)
+- `AmazonS3Contracts1.Request.PutObjectAnnotationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutObjectAnnotationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutObjectAnnotationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutObjectAnnotationQuery` (struct)
+- `AmazonS3Contracts1.Request.PutObjectHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutObjectHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutObjectHeaders.Values.Acl` (enum)
+- `AmazonS3Contracts1.Request.PutObjectHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutObjectHeaders.Values.ObjectLockEventHold` (enum)
+- `AmazonS3Contracts1.Request.PutObjectHeaders.Values.ObjectLockLegalHoldStatus` (enum)
+- `AmazonS3Contracts1.Request.PutObjectHeaders.Values.ObjectLockMode` (enum)
+- `AmazonS3Contracts1.Request.PutObjectHeaders.Values.ServerSideEncryption` (enum)
+- `AmazonS3Contracts1.Request.PutObjectHeaders.Values.StorageClass` (enum)
+- `AmazonS3Contracts1.Request.PutObjectLegalHoldHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutObjectLegalHoldHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutObjectLegalHoldHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutObjectLegalHoldQuery` (struct)
+- `AmazonS3Contracts1.Request.PutObjectLockConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutObjectLockConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutObjectLockConfigurationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutObjectRetentionHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutObjectRetentionHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutObjectRetentionHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutObjectRetentionQuery` (struct)
+- `AmazonS3Contracts1.Request.PutObjectTagging` (struct)
+- `AmazonS3Contracts1.Request.PutObjectTaggingHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutObjectTaggingHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutObjectTaggingHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.PutObjectTaggingQuery` (struct)
+- `AmazonS3Contracts1.Request.PutPublicAccessBlock` (struct)
+- `AmazonS3Contracts1.Request.PutPublicAccessBlockHeaders` (struct)
+- `AmazonS3Contracts1.Request.PutPublicAccessBlockHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.PutPublicAccessBlockHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.RenameObjectHeaders` (struct)
+- `AmazonS3Contracts1.Request.RenameObjectHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.RestoreObjectHeaders` (struct)
+- `AmazonS3Contracts1.Request.RestoreObjectHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.RestoreObjectHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.RestoreObjectQuery` (struct)
+- `AmazonS3Contracts1.Request.SelectObjectContent` (struct)
+- `AmazonS3Contracts1.Request.SelectObjectContent.ExpressionType` (enum)
+- `AmazonS3Contracts1.Request.SelectObjectContentHeaders` (struct)
+- `AmazonS3Contracts1.Request.SelectObjectContentHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataAnnotationTableConfiguration` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataAnnotationTableConfiguration.ConfigurationState` (enum)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataAnnotationTableConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataAnnotationTableConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataAnnotationTableConfigurationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataInventoryTableConfiguration` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataInventoryTableConfiguration.ConfigurationState` (enum)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataInventoryTableConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataInventoryTableConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataInventoryTableConfigurationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataJournalTableConfiguration` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataJournalTableConfigurationHeaders` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataJournalTableConfigurationHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.UpdateBucketMetadataJournalTableConfigurationHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.UpdateObjectEncryptionHeaders` (struct)
+- `AmazonS3Contracts1.Request.UpdateObjectEncryptionHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.UpdateObjectEncryptionHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.UpdateObjectEncryptionQuery` (struct)
+- `AmazonS3Contracts1.Request.UploadPartCopyHeaders` (struct)
+- `AmazonS3Contracts1.Request.UploadPartCopyHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.UploadPartCopyQuery` (struct)
+- `AmazonS3Contracts1.Request.UploadPartHeaders` (struct)
+- `AmazonS3Contracts1.Request.UploadPartHeaders.Values` (struct)
+- `AmazonS3Contracts1.Request.UploadPartHeaders.Values.ChecksumAlgorithm` (enum)
+- `AmazonS3Contracts1.Request.UploadPartQuery` (struct)
+
+### Amazon_S3_Test_Support
+
+- `Amazon.S3.Holding` (class)
+- `AmazonS3Contracts.API.Laws` (enum)
+
+### Amazon_S3_Types
+
+- `Amazon.S3` (enum)
+- `Amazon.S3.AbacStatus` (struct)
+- `Amazon.S3.AbacStatus.Status` (enum)
+- `Amazon.S3.AbortIncompleteMultipartUpload` (struct)
+- `Amazon.S3.AccessControlPolicy` (struct)
+- `Amazon.S3.AccessControlTranslation` (struct)
+- `Amazon.S3.AccessControlTranslation.Owner` (enum)
+- `Amazon.S3.AnalyticsAndOperator` (struct)
+- `Amazon.S3.AnalyticsConfiguration` (struct)
+- `Amazon.S3.AnalyticsExportDestination` (struct)
+- `Amazon.S3.AnalyticsFilter` (enum)
+- `Amazon.S3.AnalyticsS3BucketDestination` (struct)
+- `Amazon.S3.AnalyticsS3BucketDestination.Format` (enum)
+- `Amazon.S3.AnnotationEntry` (struct)
+- `Amazon.S3.AnnotationEntry.ChecksumAlgorithm` (enum)
+- `Amazon.S3.AnnotationEntry.ReplicationStatus` (enum)
+- `Amazon.S3.AnnotationTableConfiguration` (struct)
+- `Amazon.S3.AnnotationTableConfiguration.ConfigurationState` (enum)
+- `Amazon.S3.AnnotationTableConfigurationResult` (struct)
+- `Amazon.S3.AnnotationTableConfigurationResult.ConfigurationState` (enum)
+- `Amazon.S3.BlockedEncryptionTypes` (struct)
+- `Amazon.S3.BlockedEncryptionTypes.EncryptionType` (enum)
+- `Amazon.S3.Bucket` (struct)
+- `Amazon.S3.BucketInfo` (struct)
+- `Amazon.S3.BucketInfo.DataRedundancy` (enum)
+- `Amazon.S3.BucketLifecycleConfiguration` (struct)
+- `Amazon.S3.CORSRule` (struct)
+- `Amazon.S3.CSVInput` (struct)
+- `Amazon.S3.CSVInput.FileHeaderInfo` (enum)
+- `Amazon.S3.CSVOutput` (struct)
+- `Amazon.S3.CSVOutput.QuoteFields` (enum)
+- `Amazon.S3.Checksum` (struct)
+- `Amazon.S3.Checksum.ChecksumType` (enum)
+- `Amazon.S3.CommonPrefix` (struct)
+- `Amazon.S3.CompleteMultipartUploadOutput` (struct)
+- `Amazon.S3.CompleteMultipartUploadOutput.ChecksumType` (enum)
+- `Amazon.S3.CompletedMultipartUpload` (struct)
+- `Amazon.S3.CompletedPart` (struct)
+- `Amazon.S3.Condition` (struct)
+- `Amazon.S3.CopyObjectResult` (struct)
+- `Amazon.S3.CopyObjectResult.ChecksumType` (enum)
+- `Amazon.S3.CopyPartResult` (struct)
+- `Amazon.S3.CreateBucketConfiguration` (struct)
+- `Amazon.S3.CreateBucketConfiguration.LocationConstraint` (enum)
+- `Amazon.S3.CreateMultipartUploadOutput` (struct)
+- `Amazon.S3.CreateSessionOutput` (struct)
+- `Amazon.S3.DefaultRetention` (struct)
+- `Amazon.S3.DefaultRetention.Mode` (enum)
+- `Amazon.S3.DefaultStorageClassConfiguration` (struct)
+- `Amazon.S3.DefaultStorageClassConfiguration.DefaultStorageClass` (enum)
+- `Amazon.S3.DeleteMarkerEntry` (struct)
+- `Amazon.S3.DeleteMarkerReplication` (struct)
+- `Amazon.S3.DeleteMarkerReplication.Status` (enum)
+- `Amazon.S3.DeleteObjectsOutput` (struct)
+- `Amazon.S3.DeletedObject` (struct)
+- `Amazon.S3.Destination` (struct)
+- `Amazon.S3.Destination.StorageClass` (enum)
+- `Amazon.S3.DestinationResult` (struct)
+- `Amazon.S3.DestinationResult.TableBucketType` (enum)
+- `Amazon.S3.Encryption` (struct)
+- `Amazon.S3.Encryption.EncryptionType` (enum)
+- `Amazon.S3.EncryptionConfiguration` (struct)
+- `Amazon.S3.Error` (struct)
+- `Amazon.S3.ErrorDetails` (struct)
+- `Amazon.S3.ErrorDocument` (struct)
+- `Amazon.S3.EventHoldDuration` (struct)
+- `Amazon.S3.ExistingObjectReplication` (struct)
+- `Amazon.S3.ExistingObjectReplication.Status` (enum)
+- `Amazon.S3.Failure` (enum)
+- `Amazon.S3.Failure.Reason` (struct)
+- `Amazon.S3.Failure.Refusal` (struct)
+- `Amazon.S3.Failure.Refusal.Body` (typealias)
+- `Amazon.S3.Failure.Refusal.Buffer` (typealias)
+- `Amazon.S3.Failure.Refusal.Failure` (typealias)
+- `Amazon.S3.Failure.Refusal.Input` (typealias)
+- `Amazon.S3.Failure.Refusal.Output` (typealias)
+- `Amazon.S3.FilterRule` (struct)
+- `Amazon.S3.FilterRule.Name` (enum)
+- `Amazon.S3.GetBucketAccelerateConfigurationOutput` (struct)
+- `Amazon.S3.GetBucketAccelerateConfigurationOutput.Status` (enum)
+- `Amazon.S3.GetBucketAclOutput` (struct)
+- `Amazon.S3.GetBucketCorsOutput` (struct)
+- `Amazon.S3.GetBucketLifecycleConfigurationOutput` (struct)
+- `Amazon.S3.GetBucketLoggingOutput` (struct)
+- `Amazon.S3.GetBucketMetadataConfigurationResult` (struct)
+- `Amazon.S3.GetBucketMetadataTableConfigurationResult` (struct)
+- `Amazon.S3.GetBucketRequestPaymentOutput` (struct)
+- `Amazon.S3.GetBucketRequestPaymentOutput.Payer` (enum)
+- `Amazon.S3.GetBucketTaggingOutput` (struct)
+- `Amazon.S3.GetBucketVersioningOutput` (struct)
+- `Amazon.S3.GetBucketVersioningOutput.MFADelete` (enum)
+- `Amazon.S3.GetBucketVersioningOutput.Status` (enum)
+- `Amazon.S3.GetBucketWebsiteOutput` (struct)
+- `Amazon.S3.GetObjectAclOutput` (struct)
+- `Amazon.S3.GetObjectAttributesOutput` (struct)
+- `Amazon.S3.GetObjectAttributesOutput.StorageClass` (enum)
+- `Amazon.S3.GetObjectAttributesParts` (struct)
+- `Amazon.S3.GetObjectTaggingOutput` (struct)
+- `Amazon.S3.GlacierJobParameters` (struct)
+- `Amazon.S3.GlacierJobParameters.Tier` (enum)
+- `Amazon.S3.Grant` (struct)
+- `Amazon.S3.Grant.Permission` (enum)
+- `Amazon.S3.Grantee` (struct)
+- `Amazon.S3.Grantee.TypeValue` (enum)
+- `Amazon.S3.IndexDocument` (struct)
+- `Amazon.S3.Initiator` (struct)
+- `Amazon.S3.InputSerialization` (struct)
+- `Amazon.S3.InputSerialization.CompressionType` (enum)
+- `Amazon.S3.IntelligentTieringAndOperator` (struct)
+- `Amazon.S3.IntelligentTieringConfiguration` (struct)
+- `Amazon.S3.IntelligentTieringConfiguration.Status` (enum)
+- `Amazon.S3.IntelligentTieringFilter` (struct)
+- `Amazon.S3.InventoryConfiguration` (struct)
+- `Amazon.S3.InventoryConfiguration.IncludedObjectVersions` (enum)
+- `Amazon.S3.InventoryConfiguration.OptionalFields` (enum)
+- `Amazon.S3.InventoryDestination` (struct)
+- `Amazon.S3.InventoryEncryption` (struct)
+- `Amazon.S3.InventoryFilter` (struct)
+- `Amazon.S3.InventoryS3BucketDestination` (struct)
+- `Amazon.S3.InventoryS3BucketDestination.Format` (enum)
+- `Amazon.S3.InventorySchedule` (struct)
+- `Amazon.S3.InventorySchedule.Frequency` (enum)
+- `Amazon.S3.InventoryTableConfiguration` (struct)
+- `Amazon.S3.InventoryTableConfiguration.ConfigurationState` (enum)
+- `Amazon.S3.InventoryTableConfigurationResult` (struct)
+- `Amazon.S3.InventoryTableConfigurationResult.ConfigurationState` (enum)
+- `Amazon.S3.JSONInput` (struct)
+- `Amazon.S3.JSONInput.TypeValue` (enum)
+- `Amazon.S3.JSONOutput` (struct)
+- `Amazon.S3.JournalTableConfiguration` (struct)
+- `Amazon.S3.JournalTableConfigurationResult` (struct)
+- `Amazon.S3.LambdaFunctionConfiguration` (struct)
+- `Amazon.S3.LambdaFunctionConfiguration.Events` (enum)
+- `Amazon.S3.LifecycleExpiration` (struct)
+- `Amazon.S3.LifecycleRule` (struct)
+- `Amazon.S3.LifecycleRule.Status` (enum)
+- `Amazon.S3.LifecycleRuleAndOperator` (struct)
+- `Amazon.S3.LifecycleRuleFilter` (struct)
+- `Amazon.S3.ListBucketAnalyticsConfigurationsOutput` (struct)
+- `Amazon.S3.ListBucketIntelligentTieringConfigurationsOutput` (struct)
+- `Amazon.S3.ListBucketInventoryConfigurationsOutput` (struct)
+- `Amazon.S3.ListBucketMetricsConfigurationsOutput` (struct)
+- `Amazon.S3.ListBucketsOutput` (struct)
+- `Amazon.S3.ListDirectoryBucketsOutput` (struct)
+- `Amazon.S3.ListMultipartUploadsOutput` (struct)
+- `Amazon.S3.ListObjectAnnotationsOutput` (struct)
+- `Amazon.S3.ListObjectVersionsOutput` (struct)
+- `Amazon.S3.ListObjectsOutput` (struct)
+- `Amazon.S3.ListObjectsV2Output` (struct)
+- `Amazon.S3.ListPartsOutput` (struct)
+- `Amazon.S3.ListPartsOutput.ChecksumAlgorithm` (enum)
+- `Amazon.S3.ListPartsOutput.ChecksumType` (enum)
+- `Amazon.S3.ListPartsOutput.StorageClass` (enum)
+- `Amazon.S3.LocationInfo` (struct)
+- `Amazon.S3.LocationInfo.TypeValue` (enum)
+- `Amazon.S3.LoggingEnabled` (struct)
+- `Amazon.S3.MetadataConfigurationResult` (struct)
+- `Amazon.S3.MetadataEntry` (struct)
+- `Amazon.S3.MetadataTableConfigurationResult` (struct)
+- `Amazon.S3.MetadataTableEncryptionConfiguration` (struct)
+- `Amazon.S3.MetadataTableEncryptionConfiguration.SseAlgorithm` (enum)
+- `Amazon.S3.Metrics` (struct)
+- `Amazon.S3.Metrics.Status` (enum)
+- `Amazon.S3.MetricsAndOperator` (struct)
+- `Amazon.S3.MetricsConfiguration` (struct)
+- `Amazon.S3.MetricsFilter` (enum)
+- `Amazon.S3.MultipartUpload` (struct)
+- `Amazon.S3.MultipartUpload.ChecksumAlgorithm` (enum)
+- `Amazon.S3.MultipartUpload.ChecksumType` (enum)
+- `Amazon.S3.MultipartUpload.StorageClass` (enum)
+- `Amazon.S3.NoncurrentVersionExpiration` (struct)
+- `Amazon.S3.NoncurrentVersionTransition` (struct)
+- `Amazon.S3.NoncurrentVersionTransition.StorageClass` (enum)
+- `Amazon.S3.NotificationConfiguration` (struct)
+- `Amazon.S3.NotificationConfigurationFilter` (struct)
+- `Amazon.S3.Object` (struct)
+- `Amazon.S3.Object.ChecksumAlgorithm` (enum)
+- `Amazon.S3.Object.ChecksumType` (enum)
+- `Amazon.S3.Object.StorageClass` (enum)
+- `Amazon.S3.ObjectEncryption` (enum)
+- `Amazon.S3.ObjectIdentifier` (struct)
+- `Amazon.S3.ObjectLockConfiguration` (struct)
+- `Amazon.S3.ObjectLockLegalHold` (struct)
+- `Amazon.S3.ObjectLockLegalHold.Status` (enum)
+- `Amazon.S3.ObjectLockRetention` (struct)
+- `Amazon.S3.ObjectLockRetention.EventHold` (enum)
+- `Amazon.S3.ObjectLockRetention.Mode` (enum)
+- `Amazon.S3.ObjectLockRule` (struct)
+- `Amazon.S3.ObjectPart` (struct)
+- `Amazon.S3.ObjectVersion` (struct)
+- `Amazon.S3.ObjectVersion.ChecksumAlgorithm` (enum)
+- `Amazon.S3.ObjectVersion.ChecksumType` (enum)
+- `Amazon.S3.OutputLocation` (struct)
+- `Amazon.S3.OutputSerialization` (struct)
+- `Amazon.S3.Owner` (struct)
+- `Amazon.S3.OwnershipControls` (struct)
+- `Amazon.S3.OwnershipControlsRule` (struct)
+- `Amazon.S3.OwnershipControlsRule.ObjectOwnership` (enum)
+- `Amazon.S3.Part` (struct)
+- `Amazon.S3.PartitionedPrefix` (struct)
+- `Amazon.S3.PartitionedPrefix.PartitionDateSource` (enum)
+- `Amazon.S3.PolicyStatus` (struct)
+- `Amazon.S3.Progress` (struct)
+- `Amazon.S3.ProgressEvent` (struct)
+- `Amazon.S3.PublicAccessBlockConfiguration` (struct)
+- `Amazon.S3.PutObjectAnnotationOutput` (struct)
+- `Amazon.S3.QueueConfiguration` (struct)
+- `Amazon.S3.QueueConfiguration.Events` (enum)
+- `Amazon.S3.RecordExpiration` (struct)
+- `Amazon.S3.RecordExpiration.Expiration` (enum)
+- `Amazon.S3.RecordsEvent` (struct)
+- `Amazon.S3.Redirect` (struct)
+- `Amazon.S3.Redirect.ProtocolValue` (enum)
+- `Amazon.S3.RedirectAllRequestsTo` (struct)
+- `Amazon.S3.RedirectAllRequestsTo.ProtocolValue` (enum)
+- `Amazon.S3.ReplicaModifications` (struct)
+- `Amazon.S3.ReplicaModifications.Status` (enum)
+- `Amazon.S3.ReplicationConfiguration` (struct)
+- `Amazon.S3.ReplicationRule` (struct)
+- `Amazon.S3.ReplicationRule.Status` (enum)
+- `Amazon.S3.ReplicationRuleAndOperator` (struct)
+- `Amazon.S3.ReplicationRuleFilter` (struct)
+- `Amazon.S3.ReplicationRuleNotOperator` (struct)
+- `Amazon.S3.ReplicationRuleOrOperator` (struct)
+- `Amazon.S3.ReplicationTime` (struct)
+- `Amazon.S3.ReplicationTime.Status` (enum)
+- `Amazon.S3.ReplicationTimeValue` (struct)
+- `Amazon.S3.RequestProgress` (struct)
+- `Amazon.S3.RestoreRequest` (struct)
+- `Amazon.S3.RestoreRequest.Tier` (enum)
+- `Amazon.S3.RestoreStatus` (struct)
+- `Amazon.S3.RoutingRule` (struct)
+- `Amazon.S3.S3KeyFilter` (struct)
+- `Amazon.S3.S3Location` (struct)
+- `Amazon.S3.S3Location.CannedACL` (enum)
+- `Amazon.S3.S3Location.StorageClass` (enum)
+- `Amazon.S3.S3TablesDestination` (struct)
+- `Amazon.S3.S3TablesDestinationResult` (struct)
+- `Amazon.S3.SSEKMS` (struct)
+- `Amazon.S3.SSEKMSEncryption` (struct)
+- `Amazon.S3.ScanRange` (struct)
+- `Amazon.S3.SelectObjectContentEventStream` (enum)
+- `Amazon.S3.SelectParameters` (struct)
+- `Amazon.S3.SelectParameters.ExpressionType` (enum)
+- `Amazon.S3.ServerSideEncryptionByDefault` (struct)
+- `Amazon.S3.ServerSideEncryptionByDefault.SSEAlgorithm` (enum)
+- `Amazon.S3.ServerSideEncryptionConfiguration` (struct)
+- `Amazon.S3.ServerSideEncryptionRule` (struct)
+- `Amazon.S3.SessionCredentials` (struct)
+- `Amazon.S3.SourceSelectionCriteria` (struct)
+- `Amazon.S3.SseKmsEncryptedObjects` (struct)
+- `Amazon.S3.SseKmsEncryptedObjects.Status` (enum)
+- `Amazon.S3.Stats` (struct)
+- `Amazon.S3.StatsEvent` (struct)
+- `Amazon.S3.StorageClassAnalysis` (struct)
+- `Amazon.S3.StorageClassAnalysisDataExport` (struct)
+- `Amazon.S3.StorageClassAnalysisDataExport.OutputSchemaVersion` (enum)
+- `Amazon.S3.Tag` (struct)
+- `Amazon.S3.Tagging` (struct)
+- `Amazon.S3.TargetGrant` (struct)
+- `Amazon.S3.TargetGrant.Permission` (enum)
+- `Amazon.S3.TargetObjectKeyFormat` (struct)
+- `Amazon.S3.Tiering` (struct)
+- `Amazon.S3.Tiering.AccessTier` (enum)
+- `Amazon.S3.TopicConfiguration` (struct)
+- `Amazon.S3.TopicConfiguration.Events` (enum)
+- `Amazon.S3.Transition` (struct)
+- `Amazon.S3.Transition.StorageClass` (enum)
+- `Amazon.S3.UseSourceMultiRegionKey` (struct)
+- `Amazon.S3.UseSourceMultiRegionKey.Status` (enum)
+
 ## Operations
 
 ### `AmazonS3Contracts.API`
 
-- `abortMultipartUpload(bucket:key:_:_:)`: `DELETE /`
-- `copyObject(bucket:key:_:)`: `PUT /`
-- `getBucketMetadataConfiguration(bucket:_:)`: `GET /`
-- `createBucketMetadataConfiguration(bucket:_:_:)`: `POST /`
-- `deleteBucketMetadataConfiguration(bucket:_:)`: `DELETE /`
-- `getBucketMetadataTableConfiguration(bucket:_:)`: `GET /`
-- `createBucketMetadataTableConfiguration(bucket:_:_:)`: `POST /`
-- `deleteBucketMetadataTableConfiguration(bucket:_:)`: `DELETE /`
-- `createMultipartUpload(bucket:key:_:)`: `POST /`
-- `createSession(bucket:_:)`: `GET /`
-- `putBucketAnalyticsConfiguration(bucket:_:_:_:)`: `PUT /`
-- `deleteBucketAnalyticsConfiguration(bucket:_:_:)`: `DELETE /`
-- `getBucketCors(bucket:_:)`: `GET /`
-- `putBucketCors(bucket:_:_:)`: `PUT /`
-- `deleteBucketCors(bucket:_:)`: `DELETE /`
-- `getBucketEncryption(bucket:_:)`: `GET /`
-- `putBucketEncryption(bucket:_:_:)`: `PUT /`
-- `deleteBucketEncryption(bucket:_:)`: `DELETE /`
-- `putBucketIntelligentTieringConfiguration(bucket:_:_:_:)`: `PUT /`
-- `deleteBucketIntelligentTieringConfiguration(bucket:_:_:)`: `DELETE /`
-- `putBucketInventoryConfiguration(bucket:_:_:_:)`: `PUT /`
-- `deleteBucketInventoryConfiguration(bucket:_:_:)`: `DELETE /`
-- `getBucketLifecycleConfiguration(bucket:_:)`: `GET /`
-- `putBucketLifecycleConfiguration(bucket:_:_:)`: `PUT /`
-- `deleteBucketLifecycle(bucket:_:)`: `DELETE /`
-- `putBucketMetricsConfiguration(bucket:_:_:_:)`: `PUT /`
-- `deleteBucketMetricsConfiguration(bucket:_:_:)`: `DELETE /`
-- `getBucketOwnershipControls(bucket:_:)`: `GET /`
-- `putBucketOwnershipControls(bucket:_:_:)`: `PUT /`
-- `deleteBucketOwnershipControls(bucket:_:)`: `DELETE /`
-- `getBucketPolicy(bucket:_:)`: `GET /`
-- `putBucketPolicy(bucket:_:_:)`: `PUT /`
-- `deleteBucketPolicy(bucket:_:)`: `DELETE /`
-- `getBucketReplication(bucket:_:)`: `GET /`
-- `putBucketReplication(bucket:_:_:)`: `PUT /`
-- `deleteBucketReplication(bucket:_:)`: `DELETE /`
-- `getBucketTagging(bucket:_:)`: `GET /`
-- `putBucketTagging(bucket:_:_:)`: `PUT /`
-- `deleteBucketTagging(bucket:_:)`: `DELETE /`
-- `getBucketWebsite(bucket:_:)`: `GET /`
-- `putBucketWebsite(bucket:_:_:)`: `PUT /`
-- `deleteBucketWebsite(bucket:_:)`: `DELETE /`
-- `deleteObject(bucket:key:_:_:)`: `DELETE /`
-- `putObjectAnnotation(bucket:key:_:_:_:)`: `PUT /`
-- `deleteObjectAnnotation(bucket:key:_:_:)`: `DELETE /`
-- `getObjectTagging(bucket:key:_:_:)`: `GET /`
-- `putObjectTagging(bucket:key:_:_:_:)`: `PUT /`
-- `deleteObjectTagging(bucket:key:_:_:)`: `DELETE /`
-- `deleteObjects(bucket:_:_:)`: `POST /`
-- `getPublicAccessBlock(bucket:_:)`: `GET /`
-- `putPublicAccessBlock(bucket:_:_:)`: `PUT /`
-- `deletePublicAccessBlock(bucket:_:)`: `DELETE /`
-- `getBucketAbac(bucket:_:)`: `GET /`
-- `putBucketAbac(bucket:_:_:)`: `PUT /`
-- `getBucketAccelerateConfiguration(bucket:_:)`: `GET /`
-- `putBucketAccelerateConfiguration(bucket:_:_:)`: `PUT /`
-- `getBucketAcl(bucket:_:)`: `GET /`
-- `putBucketAcl(bucket:_:_:)`: `PUT /`
-- `getBucketAnalyticsConfiguration(bucket:_:_:)`: `GET /`
-- `getBucketDefaultStorageClass(bucket:_:)`: `GET /`
-- `putBucketDefaultStorageClass(bucket:_:_:)`: `PUT /`
-- `getBucketIntelligentTieringConfiguration(bucket:_:_:)`: `GET /`
-- `getBucketInventoryConfiguration(bucket:_:_:)`: `GET /`
-- `getBucketLocation(bucket:_:)`: `GET /`
-- `getBucketLogging(bucket:_:)`: `GET /`
-- `putBucketLogging(bucket:_:_:)`: `PUT /`
-- `getBucketMetricsConfiguration(bucket:_:_:)`: `GET /`
-- `getBucketNotificationConfiguration(bucket:_:)`: `GET /`
-- `putBucketNotificationConfiguration(bucket:_:_:)`: `PUT /`
-- `getBucketPolicyStatus(bucket:_:)`: `GET /`
-- `getBucketRequestPayment(bucket:_:)`: `GET /`
-- `putBucketRequestPayment(bucket:_:_:)`: `PUT /`
-- `getBucketVersioning(bucket:_:)`: `GET /`
-- `putBucketVersioning(bucket:_:_:)`: `PUT /`
-- `getObject(bucket:key:_:_:)`: `GET /`
-- `getObjectAcl(bucket:key:_:_:)`: `GET /`
-- `putObjectAcl(bucket:key:_:_:_:)`: `PUT /`
-- `getObjectAnnotation(bucket:key:_:_:)`: `GET /`
-- `getObjectAttributes(bucket:key:_:_:)`: `GET /`
-- `getObjectLegalHold(bucket:key:_:_:)`: `GET /`
-- `putObjectLegalHold(bucket:key:_:_:_:)`: `PUT /`
-- `getObjectLockConfiguration(bucket:_:)`: `GET /`
-- `putObjectLockConfiguration(bucket:_:_:)`: `PUT /`
-- `getObjectRetention(bucket:key:_:_:)`: `GET /`
-- `putObjectRetention(bucket:key:_:_:_:)`: `PUT /`
-- `getObjectTorrent(bucket:key:_:)`: `GET /`
-- `getPart(bucket:key:_:_:)`: `GET /`
-- `listBucketAnalyticsConfigurations(bucket:_:_:)`: `GET /`
-- `listBucketIntelligentTieringConfigurations(bucket:_:_:)`: `GET /`
-- `listBucketInventoryConfigurations(bucket:_:_:)`: `GET /`
-- `listBucketMetricsConfigurations(bucket:_:_:)`: `GET /`
-- `listBuckets(_:)`: `GET /`
-- `listDirectoryBuckets(_:)`: `GET /`
-- `listMultipartUploads(bucket:_:_:)`: `GET /`
-- `listObjectAnnotations(bucket:key:_:_:)`: `GET /`
-- `listObjectVersions(bucket:_:_:)`: `GET /`
-- `listObjectsV2(bucket:_:_:)`: `GET /`
-- `listParts(bucket:key:_:_:)`: `GET /`
-- `putObject(bucket:key:_:_:)`: `PUT /`
-- `renameObject(bucket:key:_:)`: `PUT /`
-- `restoreObject(bucket:key:_:_:_:)`: `POST /`
-- `selectObjectContent(bucket:key:_:_:)`: `POST /`
-- `updateBucketMetadataAnnotationTableConfiguration(bucket:_:_:)`: `PUT /`
-- `updateBucketMetadataInventoryTableConfiguration(bucket:_:_:)`: `PUT /`
-- `updateBucketMetadataJournalTableConfiguration(bucket:_:_:)`: `PUT /`
-- `updateObjectEncryption(bucket:key:_:_:_:)`: `PUT /`
-- `uploadPart(bucket:key:_:_:_:)`: `PUT /`
-- `uploadPartCopy(bucket:key:_:_:)`: `PUT /`
-- `completeMultipartUpload(bucket:key:_:_:_:)`: `POST /`
-- `headObject(bucket:key:_:_:)`: `HEAD /`
-- `listObjects(bucket:_:_:)`: `GET /`
-- `createBucket(bucket:_:_:)`: `PUT /`
-- `deleteBucket(bucket:_:)`: `DELETE /`
-- `headBucket(bucket:_:)`: `HEAD /`
+- `abortMultipartUpload(bucket:key:_:_:)`: `DELETE /{bucket}/{key}?x-id=AbortMultipartUpload`
+- `copyObject(bucket:key:_:)`: `PUT /{bucket}/{key}?x-id=CopyObject`
+- `getBucketMetadataConfiguration(bucket:_:)`: `GET /{bucket}?metadataConfiguration`
+- `createBucketMetadataConfiguration(bucket:_:_:)`: `POST /{bucket}?metadataConfiguration`
+- `deleteBucketMetadataConfiguration(bucket:_:)`: `DELETE /{bucket}?metadataConfiguration`
+- `getBucketMetadataTableConfiguration(bucket:_:)`: `GET /{bucket}?metadataTable`
+- `createBucketMetadataTableConfiguration(bucket:_:_:)`: `POST /{bucket}?metadataTable`
+- `deleteBucketMetadataTableConfiguration(bucket:_:)`: `DELETE /{bucket}?metadataTable`
+- `createMultipartUpload(bucket:key:_:)`: `POST /{bucket}/{key}?uploads`
+- `createSession(bucket:_:)`: `GET /{bucket}?session`
+- `putBucketAnalyticsConfiguration(bucket:_:_:_:)`: `PUT /{bucket}?analytics`
+- `deleteBucketAnalyticsConfiguration(bucket:_:_:)`: `DELETE /{bucket}?analytics`
+- `getBucketCors(bucket:_:)`: `GET /{bucket}?cors`
+- `putBucketCors(bucket:_:_:)`: `PUT /{bucket}?cors`
+- `deleteBucketCors(bucket:_:)`: `DELETE /{bucket}?cors`
+- `getBucketEncryption(bucket:_:)`: `GET /{bucket}?encryption`
+- `putBucketEncryption(bucket:_:_:)`: `PUT /{bucket}?encryption`
+- `deleteBucketEncryption(bucket:_:)`: `DELETE /{bucket}?encryption`
+- `putBucketIntelligentTieringConfiguration(bucket:_:_:_:)`: `PUT /{bucket}?intelligent-tiering`
+- `deleteBucketIntelligentTieringConfiguration(bucket:_:_:)`: `DELETE /{bucket}?intelligent-tiering`
+- `putBucketInventoryConfiguration(bucket:_:_:_:)`: `PUT /{bucket}?inventory`
+- `deleteBucketInventoryConfiguration(bucket:_:_:)`: `DELETE /{bucket}?inventory`
+- `getBucketLifecycleConfiguration(bucket:_:)`: `GET /{bucket}?lifecycle`
+- `putBucketLifecycleConfiguration(bucket:_:_:)`: `PUT /{bucket}?lifecycle`
+- `deleteBucketLifecycle(bucket:_:)`: `DELETE /{bucket}?lifecycle`
+- `putBucketMetricsConfiguration(bucket:_:_:_:)`: `PUT /{bucket}?metrics`
+- `deleteBucketMetricsConfiguration(bucket:_:_:)`: `DELETE /{bucket}?metrics`
+- `getBucketOwnershipControls(bucket:_:)`: `GET /{bucket}?ownershipControls`
+- `putBucketOwnershipControls(bucket:_:_:)`: `PUT /{bucket}?ownershipControls`
+- `deleteBucketOwnershipControls(bucket:_:)`: `DELETE /{bucket}?ownershipControls`
+- `getBucketPolicy(bucket:_:)`: `GET /{bucket}?policy`
+- `putBucketPolicy(bucket:_:_:)`: `PUT /{bucket}?policy`
+- `deleteBucketPolicy(bucket:_:)`: `DELETE /{bucket}?policy`
+- `getBucketReplication(bucket:_:)`: `GET /{bucket}?replication`
+- `putBucketReplication(bucket:_:_:)`: `PUT /{bucket}?replication`
+- `deleteBucketReplication(bucket:_:)`: `DELETE /{bucket}?replication`
+- `getBucketTagging(bucket:_:)`: `GET /{bucket}?tagging`
+- `putBucketTagging(bucket:_:_:)`: `PUT /{bucket}?tagging`
+- `deleteBucketTagging(bucket:_:)`: `DELETE /{bucket}?tagging`
+- `getBucketWebsite(bucket:_:)`: `GET /{bucket}?website`
+- `putBucketWebsite(bucket:_:_:)`: `PUT /{bucket}?website`
+- `deleteBucketWebsite(bucket:_:)`: `DELETE /{bucket}?website`
+- `deleteObject(bucket:key:_:_:)`: `DELETE /{bucket}/{key}?x-id=DeleteObject`
+- `putObjectAnnotation(bucket:key:_:_:_:)`: `PUT /{bucket}/{key}?annotation`
+- `deleteObjectAnnotation(bucket:key:_:_:)`: `DELETE /{bucket}/{key}?annotation`
+- `getObjectTagging(bucket:key:_:_:)`: `GET /{bucket}/{key}?tagging`
+- `putObjectTagging(bucket:key:_:_:_:)`: `PUT /{bucket}/{key}?tagging`
+- `deleteObjectTagging(bucket:key:_:_:)`: `DELETE /{bucket}/{key}?tagging`
+- `deleteObjects(bucket:_:_:)`: `POST /{bucket}?delete`
+- `getPublicAccessBlock(bucket:_:)`: `GET /{bucket}?publicAccessBlock`
+- `putPublicAccessBlock(bucket:_:_:)`: `PUT /{bucket}?publicAccessBlock`
+- `deletePublicAccessBlock(bucket:_:)`: `DELETE /{bucket}?publicAccessBlock`
+- `getBucketAbac(bucket:_:)`: `GET /{bucket}?abac`
+- `putBucketAbac(bucket:_:_:)`: `PUT /{bucket}?abac`
+- `getBucketAccelerateConfiguration(bucket:_:)`: `GET /{bucket}?accelerate`
+- `putBucketAccelerateConfiguration(bucket:_:_:)`: `PUT /{bucket}?accelerate`
+- `getBucketAcl(bucket:_:)`: `GET /{bucket}?acl`
+- `putBucketAcl(bucket:_:_:)`: `PUT /{bucket}?acl`
+- `getBucketAnalyticsConfiguration(bucket:_:_:)`: `GET /{bucket}?analytics&x-id=GetBucketAnalyticsConfiguration`
+- `getBucketDefaultStorageClass(bucket:_:)`: `GET /{bucket}?default-storage-class`
+- `putBucketDefaultStorageClass(bucket:_:_:)`: `PUT /{bucket}?default-storage-class`
+- `getBucketIntelligentTieringConfiguration(bucket:_:_:)`: `GET /{bucket}?intelligent-tiering&x-id=GetBucketIntelligentTieringConfiguration`
+- `getBucketInventoryConfiguration(bucket:_:_:)`: `GET /{bucket}?inventory&x-id=GetBucketInventoryConfiguration`
+- `getBucketLocation(bucket:_:)`: `GET /{bucket}?location`
+- `getBucketLogging(bucket:_:)`: `GET /{bucket}?logging`
+- `putBucketLogging(bucket:_:_:)`: `PUT /{bucket}?logging`
+- `getBucketMetricsConfiguration(bucket:_:_:)`: `GET /{bucket}?metrics&x-id=GetBucketMetricsConfiguration`
+- `getBucketNotificationConfiguration(bucket:_:)`: `GET /{bucket}?notification`
+- `putBucketNotificationConfiguration(bucket:_:_:)`: `PUT /{bucket}?notification`
+- `getBucketPolicyStatus(bucket:_:)`: `GET /{bucket}?policyStatus`
+- `getBucketRequestPayment(bucket:_:)`: `GET /{bucket}?requestPayment`
+- `putBucketRequestPayment(bucket:_:_:)`: `PUT /{bucket}?requestPayment`
+- `getBucketVersioning(bucket:_:)`: `GET /{bucket}?versioning`
+- `putBucketVersioning(bucket:_:_:)`: `PUT /{bucket}?versioning`
+- `getObject(bucket:key:_:_:)`: `GET /{bucket}/{key}?x-id=GetObject`
+- `getObjectAcl(bucket:key:_:_:)`: `GET /{bucket}/{key}?acl`
+- `putObjectAcl(bucket:key:_:_:_:)`: `PUT /{bucket}/{key}?acl`
+- `getObjectAnnotation(bucket:key:_:_:)`: `GET /{bucket}/{key}?annotation&x-id=GetObjectAnnotation`
+- `getObjectAttributes(bucket:key:_:_:)`: `GET /{bucket}/{key}?attributes`
+- `getObjectLegalHold(bucket:key:_:_:)`: `GET /{bucket}/{key}?legal-hold`
+- `putObjectLegalHold(bucket:key:_:_:_:)`: `PUT /{bucket}/{key}?legal-hold`
+- `getObjectLockConfiguration(bucket:_:)`: `GET /{bucket}?object-lock`
+- `putObjectLockConfiguration(bucket:_:_:)`: `PUT /{bucket}?object-lock`
+- `getObjectRetention(bucket:key:_:_:)`: `GET /{bucket}/{key}?retention`
+- `putObjectRetention(bucket:key:_:_:_:)`: `PUT /{bucket}/{key}?retention`
+- `getObjectTorrent(bucket:key:_:)`: `GET /{bucket}/{key}?torrent`
+- `getPart(bucket:key:_:_:)`: `GET /{bucket}/{key}?part`
+- `listBucketAnalyticsConfigurations(bucket:_:_:)`: `GET /{bucket}?analytics&x-id=ListBucketAnalyticsConfigurations`
+- `listBucketIntelligentTieringConfigurations(bucket:_:_:)`: `GET /{bucket}?intelligent-tiering&x-id=ListBucketIntelligentTieringConfigurations`
+- `listBucketInventoryConfigurations(bucket:_:_:)`: `GET /{bucket}?inventory&x-id=ListBucketInventoryConfigurations`
+- `listBucketMetricsConfigurations(bucket:_:_:)`: `GET /{bucket}?metrics&x-id=ListBucketMetricsConfigurations`
+- `listBuckets(_:)`: `GET /?x-id=ListBuckets`
+- `listDirectoryBuckets(_:)`: `GET /?x-id=ListDirectoryBuckets`
+- `listMultipartUploads(bucket:_:_:)`: `GET /{bucket}?uploads`
+- `listObjectAnnotations(bucket:key:_:_:)`: `GET /{bucket}/{key}?annotation&x-id=ListObjectAnnotations`
+- `listObjectVersions(bucket:_:_:)`: `GET /{bucket}?versions`
+- `listObjectsV2(bucket:_:_:)`: `GET /{bucket}?list-type=2`
+- `listParts(bucket:key:_:_:)`: `GET /{bucket}/{key}?x-id=ListParts`
+- `putObject(bucket:key:_:_:)`: `PUT /{bucket}/{key}?x-id=PutObject`
+- `renameObject(bucket:key:_:)`: `PUT /{bucket}/{key}?renameObject`
+- `restoreObject(bucket:key:_:_:_:)`: `POST /{bucket}/{key}?restore`
+- `selectObjectContent(bucket:key:_:_:)`: `POST /{bucket}/{key}?select&select-type=2`
+- `updateBucketMetadataAnnotationTableConfiguration(bucket:_:_:)`: `PUT /{bucket}?metadataAnnotationTable`
+- `updateBucketMetadataInventoryTableConfiguration(bucket:_:_:)`: `PUT /{bucket}?metadataInventoryTable`
+- `updateBucketMetadataJournalTableConfiguration(bucket:_:_:)`: `PUT /{bucket}?metadataJournalTable`
+- `updateObjectEncryption(bucket:key:_:_:_:)`: `PUT /{bucket}/{key}?encryption`
+- `uploadPart(bucket:key:_:_:_:)`: `PUT /{bucket}/{key}?x-id=UploadPart`
+- `uploadPartCopy(bucket:key:_:_:)`: `PUT /{bucket}/{key}?x-id=UploadPartCopy`
+- `completeMultipartUpload(bucket:key:_:_:_:)`: `POST /{bucket}/{key}`
+- `headObject(bucket:key:_:_:)`: `HEAD /{bucket}/{key}`
+- `listObjects(bucket:_:_:)`: `GET /{bucket}`
+- `createBucket(bucket:_:_:)`: `PUT /{bucket}`
+- `deleteBucket(bucket:_:)`: `DELETE /{bucket}`
+- `headBucket(bucket:_:)`: `HEAD /{bucket}`
 
 ### `AmazonS3Contracts1.ObjectLambda`
 
-- `writeGetObjectResponse(_:_:)`: `POST /`
+- `writeGetObjectResponse(_:_:)`: `POST //{x-amz-request-route}.s3-object-lambda.{region}.amazonaws.com/WriteGetObjectResponse`
 
 ## Laws
 
