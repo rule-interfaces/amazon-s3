@@ -1,0 +1,28 @@
+name: Update
+
+# Once a week the package follows its vendor. What the run does stands in the file it calls.
+
+on:
+  schedule:
+    - cron: "7 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      prepared:
+        description: A jq filter applied to the first fetched file, to try the workflow on a prepared change.
+        type: string
+        default: ""
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    uses: rule-codes/.github/.github/workflows/update.yml@main
+    with:
+      prepared: ${{ inputs.prepared }}

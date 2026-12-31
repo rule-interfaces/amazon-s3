@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/aws/api-models-aws/main/models/s3/service/2006-03-01/s3-2006-03-01.json",
+    "file": "Tests/Fixtures/smithy.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aws/api-models-aws/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aws/api-models-aws/main/NOTICE",
+    "file": "Tests/Fixtures/NOTICE",
+    "unchanged": true
+  }
+]
