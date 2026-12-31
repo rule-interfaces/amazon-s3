@@ -1,0 +1,5 @@
+`Tests/Fixtures/smithy.json` is Amazon's own model of the service, copied unchanged each week from [aws/api-models-aws](https://github.com/aws/api-models-aws/blob/main/models/s3/service/2006-03-01/s3-2006-03-01.json). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`, with Amazon's notice in `Tests/Fixtures/NOTICE`; so does `Tests/Fixtures/openapi.json`, which [amazon-smithy](https://github.com/rule-codes/amazon-smithy) makes from it. The licences of this package cover only what we add. This package is independent of Amazon, which neither makes nor endorses it.
+
+`swift run --traits Generator "Amazon S3 Generator" generate` writes the description and the code again, and `coverage` in the place of `generate` lists what is missing.
+
+`Amazon.S3.client(of:credential:now:over:)` signs each call. A bucket stands in the host of its address (`films.s3.eu-west-1.amazonaws.com`) where the address has the style `.bucket` and a host can hold the bucket's name, and else in the path. `copyObject`, `uploadPartCopy` and `completeMultipartUpload` throw where Amazon answers with status 200 and an error.
