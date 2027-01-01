@@ -14,7 +14,7 @@ extension `Amazon.S3.API.Laws Tests` {
 
         #expect(try Amazon.S3.API.Laws.reads(call))
         #expect(try await s3.headObject(bucket: "films", key: "a", request, .init()).headers.contentLength == 1)
-        #expect(try await Amazon.S3.Path(s3).object("films", "a").getObject(.init(), .init()) == [Byte(1)])
-        #expect(try await Amazon.S3.Path(s3).bucket("films").listObjectsV2(.init(), .init()).keyCount == 1)
+        #expect(try await Amazon.S3.Path(s3).object("films", "a").getObject() == [Byte(1)])
+        #expect(try await Amazon.S3.Path(s3).bucket("films").listObjectsV2().keyCount == 1)
     }
 }

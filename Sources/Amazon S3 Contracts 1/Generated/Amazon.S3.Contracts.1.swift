@@ -41,7 +41,7 @@ extension AmazonS3Contracts1.ObjectLambda {
 }
 
 extension AmazonS3Contracts1.ObjectLambda.Request {
-    public struct WriteGetObjectResponseHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct WriteGetObjectResponseHeaders: Hashable, HTTP.Header.Record {
         public var requestRoute: String
         public var requestToken: String
         public var statusCode: Int32?
@@ -88,6 +88,7 @@ extension AmazonS3Contracts1.ObjectLambda.Request {
         public var bucketKeyEnabled: Bool?
         public var metadata: [String: String]
 
+        @inline(never)
         public init(
             requestRoute: String,
             requestToken: String,
@@ -559,6 +560,7 @@ extension AmazonS3Contracts1.ObjectLambda.Request.WriteGetObjectResponseHeaders 
         @Named("x-amz-fwd-header-x-amz-server-side-encryption-bucket-key-enabled")
         public var bucketKeyEnabled: Bool?
 
+        @inline(never)
         public init(
             requestRoute: String,
             requestToken: String,

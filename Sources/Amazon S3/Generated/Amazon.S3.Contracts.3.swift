@@ -1,5 +1,4 @@
 public import Amazon_S3_Contracts_1
-public import Amazon_S3_Types
 public import Byte
 
 extension Amazon.S3.Path {

@@ -1,11 +1,10 @@
 public import Amazon_S3_Contracts_1
-public import Amazon_S3_Types
+public import Async_Sequence
 public import Byte
 public import Coder
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import IETF_RFC_3339
 
 extension Amazon.S3.Path {
@@ -21,8 +20,13 @@ extension Amazon.S3.Path {
 }
 
 extension Amazon.S3.Path.Object {
-    public func abortMultipartUpload(_ query: AmazonS3Contracts1.Request.AbortMultipartUploadQuery, _ headers: AmazonS3Contracts1.Request.AbortMultipartUploadHeaders) async throws(Amazon.S3.Failure) {
-        _ = try await self.contract.abortMultipartUpload(bucket: self.bucket, key: self.key, query, headers)
+    public func abortMultipartUpload(uploadId: String, requestPayer: String? = nil, expectedBucketOwner: String? = nil, ifMatchInitiatedTime: String? = nil) async throws(Amazon.S3.Failure) {
+        _ = try await self.contract.abortMultipartUpload(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.AbortMultipartUploadQuery(uploadId: uploadId),
+            AmazonS3Contracts1.Request.AbortMultipartUploadHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner, ifMatchInitiatedTime: ifMatchInitiatedTime)
+        )
     }
 
     public func copyObject(
@@ -195,8 +199,30 @@ extension Amazon.S3.Path.Object {
         ).body
     }
 
-    public func deleteObject(_ query: AmazonS3Contracts1.Request.DeleteObjectQuery, _ headers: AmazonS3Contracts1.Request.DeleteObjectHeaders) async throws(Amazon.S3.Failure) {
-        _ = try await self.contract.deleteObject(bucket: self.bucket, key: self.key, query, headers)
+    public func deleteObject(
+        versionId: String? = nil,
+        mfa: String? = nil,
+        requestPayer: String? = nil,
+        bypassGovernanceRetention: Bool? = nil,
+        expectedBucketOwner: String? = nil,
+        ifMatch: String? = nil,
+        ifMatchLastModifiedTime: String? = nil,
+        ifMatchSize: Int64? = nil
+    ) async throws(Amazon.S3.Failure) {
+        _ = try await self.contract.deleteObject(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.DeleteObjectQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.DeleteObjectHeaders(
+                mfa: mfa,
+                requestPayer: requestPayer,
+                bypassGovernanceRetention: bypassGovernanceRetention,
+                expectedBucketOwner: expectedBucketOwner,
+                ifMatch: ifMatch,
+                ifMatchLastModifiedTime: ifMatchLastModifiedTime,
+                ifMatchSize: ifMatchSize
+            )
+        )
     }
 
     public func putObjectAnnotation(
@@ -208,40 +234,112 @@ extension Amazon.S3.Path.Object {
     }
 
     public func deleteObjectAnnotation(
-        _ query: AmazonS3Contracts1.Request.DeleteObjectAnnotationQuery,
-        _ headers: AmazonS3Contracts1.Request.DeleteObjectAnnotationHeaders
+        annotationName: String,
+        versionId: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        objectIfMatch: String? = nil
     ) async throws(Amazon.S3.Failure) {
-        _ = try await self.contract.deleteObjectAnnotation(bucket: self.bucket, key: self.key, query, headers)
+        _ = try await self.contract.deleteObjectAnnotation(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.DeleteObjectAnnotationQuery(annotationName: annotationName, versionId: versionId),
+            AmazonS3Contracts1.Request.DeleteObjectAnnotationHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner, objectIfMatch: objectIfMatch)
+        )
     }
 
-    public func getObjectTagging(
-        _ query: AmazonS3Contracts1.Request.GetObjectTaggingQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectTaggingHeaders
-    ) async throws(Amazon.S3.Failure) -> Amazon.S3.GetObjectTaggingOutput {
-        try await self.contract.getObjectTagging(bucket: self.bucket, key: self.key, query, headers).body
+    public func getObjectTagging(versionId: String? = nil, expectedBucketOwner: String? = nil, requestPayer: String? = nil) async throws(Amazon.S3.Failure) -> Amazon.S3.GetObjectTaggingOutput {
+        try await self.contract.getObjectTagging(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectTaggingQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectTaggingHeaders(expectedBucketOwner: expectedBucketOwner, requestPayer: requestPayer)
+        ).body
     }
 
     public func putObjectTagging(
-        _ query: AmazonS3Contracts1.Request.PutObjectTaggingQuery,
-        _ headers: AmazonS3Contracts1.Request.PutObjectTaggingHeaders,
-        _ request: AmazonS3Contracts1.Request.PutObjectTagging
+        tagSet: [Amazon.S3.Tag],
+        versionId: String? = nil,
+        contentMd5: String? = nil,
+        checksumAlgorithm: AmazonS3Contracts1.Request.PutObjectTaggingHeaders.Values.ChecksumAlgorithm? = nil,
+        expectedBucketOwner: String? = nil,
+        requestPayer: String? = nil
     ) async throws(Amazon.S3.Failure) {
-        _ = try await self.contract.putObjectTagging(bucket: self.bucket, key: self.key, query, headers, request)
+        _ = try await self.contract.putObjectTagging(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.PutObjectTaggingQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.PutObjectTaggingHeaders(contentMd5: contentMd5, checksumAlgorithm: checksumAlgorithm, expectedBucketOwner: expectedBucketOwner, requestPayer: requestPayer),
+            AmazonS3Contracts1.Request.PutObjectTagging(tagSet: tagSet)
+        )
     }
 
-    public func deleteObjectTagging(_ query: AmazonS3Contracts1.Request.DeleteObjectTaggingQuery, _ headers: AmazonS3Contracts1.Request.DeleteObjectTaggingHeaders) async throws(Amazon.S3.Failure) {
-        _ = try await self.contract.deleteObjectTagging(bucket: self.bucket, key: self.key, query, headers)
+    public func deleteObjectTagging(versionId: String? = nil, expectedBucketOwner: String? = nil) async throws(Amazon.S3.Failure) {
+        _ = try await self.contract.deleteObjectTagging(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.DeleteObjectTaggingQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.DeleteObjectTaggingHeaders(expectedBucketOwner: expectedBucketOwner)
+        )
     }
 
-    public func getObject(_ query: AmazonS3Contracts1.Request.GetObjectQuery, _ headers: AmazonS3Contracts1.Request.GetObjectHeaders) async throws(Amazon.S3.Failure) -> [Byte] {
-        try await self.contract.getObject(bucket: self.bucket, key: self.key, query, headers).body
+    public func getObject(
+        responseCacheControl: String? = nil,
+        responseContentDisposition: String? = nil,
+        responseContentEncoding: String? = nil,
+        responseContentLanguage: String? = nil,
+        responseContentType: String? = nil,
+        responseExpires: String? = nil,
+        versionId: String? = nil,
+        partNumber: Int32? = nil,
+        ifMatch: String? = nil,
+        ifModifiedSince: String? = nil,
+        ifNoneMatch: String? = nil,
+        ifUnmodifiedSince: String? = nil,
+        range: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        checksumMode: String? = nil
+    ) async throws(Amazon.S3.Failure) -> [Byte] {
+        try await self.contract.getObject(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectQuery(
+                responseCacheControl: responseCacheControl,
+                responseContentDisposition: responseContentDisposition,
+                responseContentEncoding: responseContentEncoding,
+                responseContentLanguage: responseContentLanguage,
+                responseContentType: responseContentType,
+                responseExpires: responseExpires,
+                versionId: versionId,
+                partNumber: partNumber
+            ),
+            AmazonS3Contracts1.Request.GetObjectHeaders(
+                ifMatch: ifMatch,
+                ifModifiedSince: ifModifiedSince,
+                ifNoneMatch: ifNoneMatch,
+                ifUnmodifiedSince: ifUnmodifiedSince,
+                range: range,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5,
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner,
+                checksumMode: checksumMode
+            )
+        ).body
     }
 
-    public func getObjectAcl(
-        _ query: AmazonS3Contracts1.Request.GetObjectAclQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectAclHeaders
-    ) async throws(Amazon.S3.Failure) -> Amazon.S3.GetObjectAclOutput {
-        try await self.contract.getObjectAcl(bucket: self.bucket, key: self.key, query, headers).body
+    public func getObjectAcl(versionId: String? = nil, requestPayer: String? = nil, expectedBucketOwner: String? = nil) async throws(Amazon.S3.Failure) -> Amazon.S3.GetObjectAclOutput {
+        try await self.contract.getObjectAcl(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectAclQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectAclHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner)
+        ).body
     }
 
     public func putObjectAcl(
@@ -253,24 +351,55 @@ extension Amazon.S3.Path.Object {
     }
 
     public func getObjectAnnotation(
-        _ query: AmazonS3Contracts1.Request.GetObjectAnnotationQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectAnnotationHeaders
+        annotationName: String,
+        versionId: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        checksumMode: String? = nil
     ) async throws(Amazon.S3.Failure) -> [Byte] {
-        try await self.contract.getObjectAnnotation(bucket: self.bucket, key: self.key, query, headers).body
+        try await self.contract.getObjectAnnotation(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectAnnotationQuery(annotationName: annotationName, versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectAnnotationHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner, checksumMode: checksumMode)
+        ).body
     }
 
     public func getObjectAttributes(
-        _ query: AmazonS3Contracts1.Request.GetObjectAttributesQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectAttributesHeaders
+        objectAttributes: [AmazonS3Contracts1.Request.GetObjectAttributesHeaders.Values.ObjectAttributes],
+        versionId: String? = nil,
+        maxParts: Int32? = nil,
+        partNumberMarker: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil
     ) async throws(Amazon.S3.Failure) -> Amazon.S3.GetObjectAttributesOutput {
-        try await self.contract.getObjectAttributes(bucket: self.bucket, key: self.key, query, headers).body
+        try await self.contract.getObjectAttributes(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectAttributesQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectAttributesHeaders(
+                objectAttributes: objectAttributes,
+                maxParts: maxParts,
+                partNumberMarker: partNumberMarker,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5,
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner
+            )
+        ).body
     }
 
-    public func getObjectLegalHold(
-        _ query: AmazonS3Contracts1.Request.GetObjectLegalHoldQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectLegalHoldHeaders
-    ) async throws(Amazon.S3.Failure) -> Amazon.S3.ObjectLockLegalHold {
-        try await self.contract.getObjectLegalHold(bucket: self.bucket, key: self.key, query, headers)
+    public func getObjectLegalHold(versionId: String? = nil, requestPayer: String? = nil, expectedBucketOwner: String? = nil) async throws(Amazon.S3.Failure) -> Amazon.S3.ObjectLockLegalHold {
+        try await self.contract.getObjectLegalHold(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectLegalHoldQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectLegalHoldHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner)
+        )
     }
 
     public func putObjectLegalHold(
@@ -281,11 +410,13 @@ extension Amazon.S3.Path.Object {
         _ = try await self.contract.putObjectLegalHold(bucket: self.bucket, key: self.key, query, headers, request)
     }
 
-    public func getObjectRetention(
-        _ query: AmazonS3Contracts1.Request.GetObjectRetentionQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectRetentionHeaders
-    ) async throws(Amazon.S3.Failure) -> Amazon.S3.ObjectLockRetention {
-        try await self.contract.getObjectRetention(bucket: self.bucket, key: self.key, query, headers)
+    public func getObjectRetention(versionId: String? = nil, requestPayer: String? = nil, expectedBucketOwner: String? = nil) async throws(Amazon.S3.Failure) -> Amazon.S3.ObjectLockRetention {
+        try await self.contract.getObjectRetention(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectRetentionQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectRetentionHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner)
+        )
     }
 
     public func putObjectRetention(
@@ -304,19 +435,65 @@ extension Amazon.S3.Path.Object {
         ).body
     }
 
-    public func getPart(_ query: AmazonS3Contracts1.Request.GetPartQuery, _ headers: AmazonS3Contracts1.Request.GetPartHeaders) async throws(Amazon.S3.Failure) -> [Byte] {
-        try await self.contract.getPart(bucket: self.bucket, key: self.key, query, headers).body
+    public func getPart(
+        uploadId: String,
+        partNumber: Int32,
+        range: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        checksumMode: String? = nil
+    ) async throws(Amazon.S3.Failure) -> [Byte] {
+        try await self.contract.getPart(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetPartQuery(uploadId: uploadId, partNumber: partNumber),
+            AmazonS3Contracts1.Request.GetPartHeaders(range: range, requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner, checksumMode: checksumMode)
+        ).body
     }
 
     public func listObjectAnnotations(
-        _ query: AmazonS3Contracts1.Request.ListObjectAnnotationsQuery,
-        _ headers: AmazonS3Contracts1.Request.ListObjectAnnotationsHeaders
+        versionId: String? = nil,
+        maxAnnotationResults: Int32? = nil,
+        annotationPrefix: String? = nil,
+        continuationToken: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil
     ) async throws(Amazon.S3.Failure) -> Amazon.S3.ListObjectAnnotationsOutput {
-        try await self.contract.listObjectAnnotations(bucket: self.bucket, key: self.key, query, headers).body
+        try await self.contract.listObjectAnnotations(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.ListObjectAnnotationsQuery(
+                versionId: versionId,
+                maxAnnotationResults: maxAnnotationResults,
+                annotationPrefix: annotationPrefix,
+                continuationToken: continuationToken
+            ),
+            AmazonS3Contracts1.Request.ListObjectAnnotationsHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner)
+        ).body
     }
 
-    public func listParts(_ query: AmazonS3Contracts1.Request.ListPartsQuery, _ headers: AmazonS3Contracts1.Request.ListPartsHeaders) async throws(Amazon.S3.Failure) -> Amazon.S3.ListPartsOutput {
-        try await self.contract.listParts(bucket: self.bucket, key: self.key, query, headers).body
+    public func listParts(
+        uploadId: String,
+        maxParts: Int32? = nil,
+        partNumberMarker: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil
+    ) async throws(Amazon.S3.Failure) -> Amazon.S3.ListPartsOutput {
+        try await self.contract.listParts(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.ListPartsQuery(uploadId: uploadId, maxParts: maxParts, partNumberMarker: partNumberMarker),
+            AmazonS3Contracts1.Request.ListPartsHeaders(
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5
+            )
+        ).body
     }
 
     public func putObject(_ headers: AmazonS3Contracts1.Request.PutObjectHeaders, _ request: HTTP.Body.Media) async throws(Amazon.S3.Failure) {
@@ -362,10 +539,33 @@ extension Amazon.S3.Path.Object {
     }
 
     public func selectObjectContent(
-        _ headers: AmazonS3Contracts1.Request.SelectObjectContentHeaders,
-        _ request: AmazonS3Contracts1.Request.SelectObjectContent
-    ) async throws(Amazon.S3.Failure) -> HTTP.Stream<Amazon.S3.SelectObjectContentEventStream, Amazon.S3.Failure> {
-        try await self.contract.selectObjectContent(bucket: self.bucket, key: self.key, headers, request)
+        expression: String,
+        inputSerialization: Amazon.S3.InputSerialization,
+        outputSerialization: Amazon.S3.OutputSerialization,
+        requestProgress: Amazon.S3.RequestProgress? = nil,
+        scanRange: Amazon.S3.ScanRange? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil,
+        expectedBucketOwner: String? = nil
+    ) async throws(Amazon.S3.Failure) -> Async.Sequence.Witness<Amazon.S3.SelectObjectContentEventStream, Amazon.S3.Failure> {
+        try await self.contract.selectObjectContent(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.SelectObjectContentHeaders(
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5,
+                expectedBucketOwner: expectedBucketOwner
+            ),
+            AmazonS3Contracts1.Request.SelectObjectContent(
+                expression: expression,
+                inputSerialization: inputSerialization,
+                outputSerialization: outputSerialization,
+                requestProgress: requestProgress,
+                scanRange: scanRange
+            )
+        )
     }
 
     public func updateObjectEncryption(
@@ -381,10 +581,46 @@ extension Amazon.S3.Path.Object {
     }
 
     public func uploadPartCopy(
-        _ query: AmazonS3Contracts1.Request.UploadPartCopyQuery,
-        _ headers: AmazonS3Contracts1.Request.UploadPartCopyHeaders
+        partNumber: Int32,
+        uploadId: String,
+        copySource: String,
+        copySourceIfMatch: String? = nil,
+        copySourceIfModifiedSince: String? = nil,
+        copySourceIfNoneMatch: String? = nil,
+        copySourceIfUnmodifiedSince: String? = nil,
+        copySourceRange: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil,
+        copySourceSseCustomerAlgorithm: String? = nil,
+        copySourceSseCustomerKey: String? = nil,
+        copySourceSseCustomerKeyMd5: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        expectedSourceBucketOwner: String? = nil
     ) async throws(Amazon.S3.Failure) -> Amazon.S3.CopyPartResult {
-        try await self.contract.uploadPartCopy(bucket: self.bucket, key: self.key, query, headers).body
+        try await self.contract.uploadPartCopy(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.UploadPartCopyQuery(partNumber: partNumber, uploadId: uploadId),
+            AmazonS3Contracts1.Request.UploadPartCopyHeaders(
+                copySource: copySource,
+                copySourceIfMatch: copySourceIfMatch,
+                copySourceIfModifiedSince: copySourceIfModifiedSince,
+                copySourceIfNoneMatch: copySourceIfNoneMatch,
+                copySourceIfUnmodifiedSince: copySourceIfUnmodifiedSince,
+                copySourceRange: copySourceRange,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5,
+                copySourceSseCustomerAlgorithm: copySourceSseCustomerAlgorithm,
+                copySourceSseCustomerKey: copySourceSseCustomerKey,
+                copySourceSseCustomerKeyMd5: copySourceSseCustomerKeyMd5,
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner,
+                expectedSourceBucketOwner: expectedSourceBucketOwner
+            )
+        ).body
     }
 
     public func completeMultipartUpload(
@@ -395,15 +631,68 @@ extension Amazon.S3.Path.Object {
         try await self.contract.completeMultipartUpload(bucket: self.bucket, key: self.key, query, headers, request).body
     }
 
-    public func headObject(_ query: AmazonS3Contracts1.Request.HeadObjectQuery, _ headers: AmazonS3Contracts1.Request.HeadObjectHeaders) async throws(Amazon.S3.Failure) {
-        _ = try await self.contract.headObject(bucket: self.bucket, key: self.key, query, headers)
+    public func headObject(
+        responseCacheControl: String? = nil,
+        responseContentDisposition: String? = nil,
+        responseContentEncoding: String? = nil,
+        responseContentLanguage: String? = nil,
+        responseContentType: String? = nil,
+        responseExpires: String? = nil,
+        versionId: String? = nil,
+        partNumber: Int32? = nil,
+        ifMatch: String? = nil,
+        ifModifiedSince: String? = nil,
+        ifNoneMatch: String? = nil,
+        ifUnmodifiedSince: String? = nil,
+        range: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        checksumMode: String? = nil
+    ) async throws(Amazon.S3.Failure) {
+        _ = try await self.contract.headObject(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.HeadObjectQuery(
+                responseCacheControl: responseCacheControl,
+                responseContentDisposition: responseContentDisposition,
+                responseContentEncoding: responseContentEncoding,
+                responseContentLanguage: responseContentLanguage,
+                responseContentType: responseContentType,
+                responseExpires: responseExpires,
+                versionId: versionId,
+                partNumber: partNumber
+            ),
+            AmazonS3Contracts1.Request.HeadObjectHeaders(
+                ifMatch: ifMatch,
+                ifModifiedSince: ifModifiedSince,
+                ifNoneMatch: ifNoneMatch,
+                ifUnmodifiedSince: ifUnmodifiedSince,
+                range: range,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5,
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner,
+                checksumMode: checksumMode
+            )
+        )
     }
 
     public func abortMultipartUploadReply(
-        _ query: AmazonS3Contracts1.Request.AbortMultipartUploadQuery,
-        _ headers: AmazonS3Contracts1.Request.AbortMultipartUploadHeaders
+        uploadId: String,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        ifMatchInitiatedTime: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.AbortMultipartUploadHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.abortMultipartUpload(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.abortMultipartUpload(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.AbortMultipartUploadQuery(uploadId: uploadId),
+            AmazonS3Contracts1.Request.AbortMultipartUploadHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner, ifMatchInitiatedTime: ifMatchInitiatedTime)
+        )
     }
 
     public func copyObjectReply(
@@ -577,10 +866,29 @@ extension Amazon.S3.Path.Object {
     }
 
     public func deleteObjectReply(
-        _ query: AmazonS3Contracts1.Request.DeleteObjectQuery,
-        _ headers: AmazonS3Contracts1.Request.DeleteObjectHeaders
+        versionId: String? = nil,
+        mfa: String? = nil,
+        requestPayer: String? = nil,
+        bypassGovernanceRetention: Bool? = nil,
+        expectedBucketOwner: String? = nil,
+        ifMatch: String? = nil,
+        ifMatchLastModifiedTime: String? = nil,
+        ifMatchSize: Int64? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.DeleteObjectHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.deleteObject(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.deleteObject(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.DeleteObjectQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.DeleteObjectHeaders(
+                mfa: mfa,
+                requestPayer: requestPayer,
+                bypassGovernanceRetention: bypassGovernanceRetention,
+                expectedBucketOwner: expectedBucketOwner,
+                ifMatch: ifMatch,
+                ifMatchLastModifiedTime: ifMatchLastModifiedTime,
+                ifMatchSize: ifMatchSize
+            )
+        )
     }
 
     public func putObjectAnnotationReply(
@@ -592,46 +900,123 @@ extension Amazon.S3.Path.Object {
     }
 
     public func deleteObjectAnnotationReply(
-        _ query: AmazonS3Contracts1.Request.DeleteObjectAnnotationQuery,
-        _ headers: AmazonS3Contracts1.Request.DeleteObjectAnnotationHeaders
+        annotationName: String,
+        versionId: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        objectIfMatch: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.DeleteObjectAnnotationHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.deleteObjectAnnotation(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.deleteObjectAnnotation(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.DeleteObjectAnnotationQuery(annotationName: annotationName, versionId: versionId),
+            AmazonS3Contracts1.Request.DeleteObjectAnnotationHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner, objectIfMatch: objectIfMatch)
+        )
     }
 
     public func getObjectTaggingReply(
-        _ query: AmazonS3Contracts1.Request.GetObjectTaggingQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectTaggingHeaders
+        versionId: String? = nil,
+        expectedBucketOwner: String? = nil,
+        requestPayer: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.GetObjectTaggingHeaders, Amazon.S3.GetObjectTaggingOutput> {
-        try await self.contract.getObjectTagging(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.getObjectTagging(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectTaggingQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectTaggingHeaders(expectedBucketOwner: expectedBucketOwner, requestPayer: requestPayer)
+        )
     }
 
     public func putObjectTaggingReply(
-        _ query: AmazonS3Contracts1.Request.PutObjectTaggingQuery,
-        _ headers: AmazonS3Contracts1.Request.PutObjectTaggingHeaders,
-        _ request: AmazonS3Contracts1.Request.PutObjectTagging
+        tagSet: [Amazon.S3.Tag],
+        versionId: String? = nil,
+        contentMd5: String? = nil,
+        checksumAlgorithm: AmazonS3Contracts1.Request.PutObjectTaggingHeaders.Values.ChecksumAlgorithm? = nil,
+        expectedBucketOwner: String? = nil,
+        requestPayer: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.PutObjectTaggingHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.putObjectTagging(bucket: self.bucket, key: self.key, query, headers, request)
+        try await self.contract.putObjectTagging(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.PutObjectTaggingQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.PutObjectTaggingHeaders(contentMd5: contentMd5, checksumAlgorithm: checksumAlgorithm, expectedBucketOwner: expectedBucketOwner, requestPayer: requestPayer),
+            AmazonS3Contracts1.Request.PutObjectTagging(tagSet: tagSet)
+        )
     }
 
     public func deleteObjectTaggingReply(
-        _ query: AmazonS3Contracts1.Request.DeleteObjectTaggingQuery,
-        _ headers: AmazonS3Contracts1.Request.DeleteObjectTaggingHeaders
+        versionId: String? = nil,
+        expectedBucketOwner: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.DeleteObjectTaggingHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.deleteObjectTagging(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.deleteObjectTagging(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.DeleteObjectTaggingQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.DeleteObjectTaggingHeaders(expectedBucketOwner: expectedBucketOwner)
+        )
     }
 
     public func getObjectReply(
-        _ query: AmazonS3Contracts1.Request.GetObjectQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectHeaders
+        responseCacheControl: String? = nil,
+        responseContentDisposition: String? = nil,
+        responseContentEncoding: String? = nil,
+        responseContentLanguage: String? = nil,
+        responseContentType: String? = nil,
+        responseExpires: String? = nil,
+        versionId: String? = nil,
+        partNumber: Int32? = nil,
+        ifMatch: String? = nil,
+        ifModifiedSince: String? = nil,
+        ifNoneMatch: String? = nil,
+        ifUnmodifiedSince: String? = nil,
+        range: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        checksumMode: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.GetObjectHeaders, [Byte]> {
-        try await self.contract.getObject(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.getObject(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectQuery(
+                responseCacheControl: responseCacheControl,
+                responseContentDisposition: responseContentDisposition,
+                responseContentEncoding: responseContentEncoding,
+                responseContentLanguage: responseContentLanguage,
+                responseContentType: responseContentType,
+                responseExpires: responseExpires,
+                versionId: versionId,
+                partNumber: partNumber
+            ),
+            AmazonS3Contracts1.Request.GetObjectHeaders(
+                ifMatch: ifMatch,
+                ifModifiedSince: ifModifiedSince,
+                ifNoneMatch: ifNoneMatch,
+                ifUnmodifiedSince: ifUnmodifiedSince,
+                range: range,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5,
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner,
+                checksumMode: checksumMode
+            )
+        )
     }
 
     public func getObjectAclReply(
-        _ query: AmazonS3Contracts1.Request.GetObjectAclQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectAclHeaders
+        versionId: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.GetObjectAclHeaders, Amazon.S3.GetObjectAclOutput> {
-        try await self.contract.getObjectAcl(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.getObjectAcl(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectAclQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectAclHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner)
+        )
     }
 
     public func putObjectAclReply(
@@ -643,17 +1028,46 @@ extension Amazon.S3.Path.Object {
     }
 
     public func getObjectAnnotationReply(
-        _ query: AmazonS3Contracts1.Request.GetObjectAnnotationQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectAnnotationHeaders
+        annotationName: String,
+        versionId: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        checksumMode: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.GetObjectAnnotationHeaders, [Byte]> {
-        try await self.contract.getObjectAnnotation(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.getObjectAnnotation(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectAnnotationQuery(annotationName: annotationName, versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectAnnotationHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner, checksumMode: checksumMode)
+        )
     }
 
     public func getObjectAttributesReply(
-        _ query: AmazonS3Contracts1.Request.GetObjectAttributesQuery,
-        _ headers: AmazonS3Contracts1.Request.GetObjectAttributesHeaders
+        objectAttributes: [AmazonS3Contracts1.Request.GetObjectAttributesHeaders.Values.ObjectAttributes],
+        versionId: String? = nil,
+        maxParts: Int32? = nil,
+        partNumberMarker: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.GetObjectAttributesHeaders, Amazon.S3.GetObjectAttributesOutput> {
-        try await self.contract.getObjectAttributes(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.getObjectAttributes(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetObjectAttributesQuery(versionId: versionId),
+            AmazonS3Contracts1.Request.GetObjectAttributesHeaders(
+                objectAttributes: objectAttributes,
+                maxParts: maxParts,
+                partNumberMarker: partNumberMarker,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5,
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner
+            )
+        )
     }
 
     public func putObjectLegalHoldReply(
@@ -684,24 +1098,64 @@ extension Amazon.S3.Path.Object {
     }
 
     public func getPartReply(
-        _ query: AmazonS3Contracts1.Request.GetPartQuery,
-        _ headers: AmazonS3Contracts1.Request.GetPartHeaders
+        uploadId: String,
+        partNumber: Int32,
+        range: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        checksumMode: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.GetPartHeaders, [Byte]> {
-        try await self.contract.getPart(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.getPart(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.GetPartQuery(uploadId: uploadId, partNumber: partNumber),
+            AmazonS3Contracts1.Request.GetPartHeaders(range: range, requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner, checksumMode: checksumMode)
+        )
     }
 
     public func listObjectAnnotationsReply(
-        _ query: AmazonS3Contracts1.Request.ListObjectAnnotationsQuery,
-        _ headers: AmazonS3Contracts1.Request.ListObjectAnnotationsHeaders
+        versionId: String? = nil,
+        maxAnnotationResults: Int32? = nil,
+        annotationPrefix: String? = nil,
+        continuationToken: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.ListObjectAnnotationsHeaders, Amazon.S3.ListObjectAnnotationsOutput> {
-        try await self.contract.listObjectAnnotations(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.listObjectAnnotations(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.ListObjectAnnotationsQuery(
+                versionId: versionId,
+                maxAnnotationResults: maxAnnotationResults,
+                annotationPrefix: annotationPrefix,
+                continuationToken: continuationToken
+            ),
+            AmazonS3Contracts1.Request.ListObjectAnnotationsHeaders(requestPayer: requestPayer, expectedBucketOwner: expectedBucketOwner)
+        )
     }
 
     public func listPartsReply(
-        _ query: AmazonS3Contracts1.Request.ListPartsQuery,
-        _ headers: AmazonS3Contracts1.Request.ListPartsHeaders
+        uploadId: String,
+        maxParts: Int32? = nil,
+        partNumberMarker: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.ListPartsHeaders, Amazon.S3.ListPartsOutput> {
-        try await self.contract.listParts(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.listParts(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.ListPartsQuery(uploadId: uploadId, maxParts: maxParts, partNumberMarker: partNumberMarker),
+            AmazonS3Contracts1.Request.ListPartsHeaders(
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5
+            )
+        )
     }
 
     public func putObjectReply(
@@ -736,10 +1190,46 @@ extension Amazon.S3.Path.Object {
     }
 
     public func uploadPartCopyReply(
-        _ query: AmazonS3Contracts1.Request.UploadPartCopyQuery,
-        _ headers: AmazonS3Contracts1.Request.UploadPartCopyHeaders
+        partNumber: Int32,
+        uploadId: String,
+        copySource: String,
+        copySourceIfMatch: String? = nil,
+        copySourceIfModifiedSince: String? = nil,
+        copySourceIfNoneMatch: String? = nil,
+        copySourceIfUnmodifiedSince: String? = nil,
+        copySourceRange: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil,
+        copySourceSseCustomerAlgorithm: String? = nil,
+        copySourceSseCustomerKey: String? = nil,
+        copySourceSseCustomerKeyMd5: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        expectedSourceBucketOwner: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.UploadPartCopyHeaders, Amazon.S3.CopyPartResult> {
-        try await self.contract.uploadPartCopy(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.uploadPartCopy(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.UploadPartCopyQuery(partNumber: partNumber, uploadId: uploadId),
+            AmazonS3Contracts1.Request.UploadPartCopyHeaders(
+                copySource: copySource,
+                copySourceIfMatch: copySourceIfMatch,
+                copySourceIfModifiedSince: copySourceIfModifiedSince,
+                copySourceIfNoneMatch: copySourceIfNoneMatch,
+                copySourceIfUnmodifiedSince: copySourceIfUnmodifiedSince,
+                copySourceRange: copySourceRange,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5,
+                copySourceSseCustomerAlgorithm: copySourceSseCustomerAlgorithm,
+                copySourceSseCustomerKey: copySourceSseCustomerKey,
+                copySourceSseCustomerKeyMd5: copySourceSseCustomerKeyMd5,
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner,
+                expectedSourceBucketOwner: expectedSourceBucketOwner
+            )
+        )
     }
 
     public func completeMultipartUploadReply(
@@ -751,9 +1241,52 @@ extension Amazon.S3.Path.Object {
     }
 
     public func headObjectReply(
-        _ query: AmazonS3Contracts1.Request.HeadObjectQuery,
-        _ headers: AmazonS3Contracts1.Request.HeadObjectHeaders
+        responseCacheControl: String? = nil,
+        responseContentDisposition: String? = nil,
+        responseContentEncoding: String? = nil,
+        responseContentLanguage: String? = nil,
+        responseContentType: String? = nil,
+        responseExpires: String? = nil,
+        versionId: String? = nil,
+        partNumber: Int32? = nil,
+        ifMatch: String? = nil,
+        ifModifiedSince: String? = nil,
+        ifNoneMatch: String? = nil,
+        ifUnmodifiedSince: String? = nil,
+        range: String? = nil,
+        sseCustomerAlgorithm: String? = nil,
+        sseCustomerKey: String? = nil,
+        sseCustomerKeyMd5: String? = nil,
+        requestPayer: String? = nil,
+        expectedBucketOwner: String? = nil,
+        checksumMode: String? = nil
     ) async throws(Amazon.S3.Failure) -> HTTP.Reply.Message<AmazonS3Contracts.API.Reply.HeadObjectHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.headObject(bucket: self.bucket, key: self.key, query, headers)
+        try await self.contract.headObject(
+            bucket: self.bucket,
+            key: self.key,
+            AmazonS3Contracts1.Request.HeadObjectQuery(
+                responseCacheControl: responseCacheControl,
+                responseContentDisposition: responseContentDisposition,
+                responseContentEncoding: responseContentEncoding,
+                responseContentLanguage: responseContentLanguage,
+                responseContentType: responseContentType,
+                responseExpires: responseExpires,
+                versionId: versionId,
+                partNumber: partNumber
+            ),
+            AmazonS3Contracts1.Request.HeadObjectHeaders(
+                ifMatch: ifMatch,
+                ifModifiedSince: ifModifiedSince,
+                ifNoneMatch: ifNoneMatch,
+                ifUnmodifiedSince: ifUnmodifiedSince,
+                range: range,
+                sseCustomerAlgorithm: sseCustomerAlgorithm,
+                sseCustomerKey: sseCustomerKey,
+                sseCustomerKeyMd5: sseCustomerKeyMd5,
+                requestPayer: requestPayer,
+                expectedBucketOwner: expectedBucketOwner,
+                checksumMode: checksumMode
+            )
+        )
     }
 }

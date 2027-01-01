@@ -1,5 +1,5 @@
 public import Amazon_S3_Contracts_1
-public import Amazon_S3_Types
+public import Async_Sequence
 public import Byte
 public import Coder
 import Coder_Macros
@@ -416,7 +416,7 @@ extension AmazonS3Contracts {
                 key: String,
                 _ headers: AmazonS3Contracts1.Request.SelectObjectContentHeaders,
                 _ request: AmazonS3Contracts1.Request.SelectObjectContent
-            ) async throws(Amazon.S3.Failure) -> HTTP.Stream<Amazon.S3.SelectObjectContentEventStream, Amazon.S3.Failure>
+            ) async throws(Amazon.S3.Failure) -> Async.Sequence.Witness<Amazon.S3.SelectObjectContentEventStream, Amazon.S3.Failure>
             func updateBucketMetadataAnnotationTableConfiguration(
                 bucket: String,
                 _ headers: AmazonS3Contracts1.Request.UpdateBucketMetadataAnnotationTableConfigurationHeaders,
@@ -2342,7 +2342,7 @@ extension AmazonS3Contracts.API {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct AbortMultipartUploadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AbortMultipartUploadHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
         public var versionId: String?
 
@@ -2354,7 +2354,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct CopyObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CopyObjectHeaders: Hashable, HTTP.Header.Record {
         public var expiration: String?
         public var copySourceVersionId: String?
         public var versionId: String?
@@ -2393,7 +2393,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct CreateMultipartUploadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateMultipartUploadHeaders: Hashable, HTTP.Header.Record {
         public var abortDate: String?
         public var abortRuleId: String?
         public var serverSideEncryption: AmazonS3Contracts.API.Reply.CreateMultipartUploadHeaders.Values.ServerSideEncryption?
@@ -2438,7 +2438,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct CreateSessionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateSessionHeaders: Hashable, HTTP.Header.Record {
         public var serverSideEncryption: AmazonS3Contracts.API.Reply.CreateSessionHeaders.Values.ServerSideEncryption?
         public var sseKmsKeyId: String?
         public var sseKmsEncryptionContext: String?
@@ -2459,7 +2459,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct GetBucketLifecycleConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketLifecycleConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var transitionDefaultMinimumObjectSize: AmazonS3Contracts.API.Reply.GetBucketLifecycleConfigurationHeaders.Values.TransitionDefaultMinimumObjectSize?
 
         public init(transitionDefaultMinimumObjectSize: AmazonS3Contracts.API.Reply.GetBucketLifecycleConfigurationHeaders.Values.TransitionDefaultMinimumObjectSize? = nil) {
@@ -2469,7 +2469,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct PutBucketLifecycleConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketLifecycleConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var transitionDefaultMinimumObjectSize: AmazonS3Contracts.API.Reply.PutBucketLifecycleConfigurationHeaders.Values.TransitionDefaultMinimumObjectSize?
 
         public init(transitionDefaultMinimumObjectSize: AmazonS3Contracts.API.Reply.PutBucketLifecycleConfigurationHeaders.Values.TransitionDefaultMinimumObjectSize? = nil) {
@@ -2479,7 +2479,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct DeleteObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteObjectHeaders: Hashable, HTTP.Header.Record {
         public var deleteMarker: Bool?
         public var versionId: String?
         public var requestCharged: String?
@@ -2493,7 +2493,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct PutObjectAnnotationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectAnnotationHeaders: Hashable, HTTP.Header.Record {
         public var objectVersionId: String?
         public var eTag: String?
         public var checksumCrc32: String?
@@ -2547,7 +2547,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct DeleteObjectAnnotationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteObjectAnnotationHeaders: Hashable, HTTP.Header.Record {
         public var objectVersionId: String?
         public var requestCharged: String?
 
@@ -2559,7 +2559,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct GetObjectTaggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectTaggingHeaders: Hashable, HTTP.Header.Record {
         public var versionId: String?
 
         public init(versionId: String? = nil) {
@@ -2569,7 +2569,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct PutObjectTaggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectTaggingHeaders: Hashable, HTTP.Header.Record {
         public var versionId: String?
 
         public init(versionId: String? = nil) {
@@ -2579,7 +2579,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct DeleteObjectTaggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteObjectTaggingHeaders: Hashable, HTTP.Header.Record {
         public var versionId: String?
 
         public init(versionId: String? = nil) {
@@ -2589,7 +2589,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct DeleteObjectsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteObjectsHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -2599,7 +2599,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct GetBucketAccelerateConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketAccelerateConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -2653,7 +2653,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct GetObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectHeaders: Hashable, HTTP.Header.Record {
         public var deleteMarker: Bool?
         public var acceptRanges: String?
         public var expiration: String?
@@ -2700,6 +2700,7 @@ extension AmazonS3Contracts.API.Reply {
         public var contentType: String?
         public var metadata: [String: String]
 
+        @inline(never)
         public init(
             deleteMarker: Bool? = nil,
             acceptRanges: String? = nil,
@@ -2797,7 +2798,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct GetObjectAclHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectAclHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -2807,7 +2808,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct PutObjectAclHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectAclHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -2817,7 +2818,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct GetObjectAnnotationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectAnnotationHeaders: Hashable, HTTP.Header.Record {
         public var objectVersionId: String?
         public var lastModified: String?
         public var contentLength: Int64?
@@ -2880,7 +2881,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct GetObjectAttributesHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectAttributesHeaders: Hashable, HTTP.Header.Record {
         public var deleteMarker: Bool?
         public var lastModified: String?
         public var versionId: String?
@@ -2896,7 +2897,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct PutObjectLegalHoldHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectLegalHoldHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -2906,7 +2907,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct PutObjectLockConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectLockConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -2916,7 +2917,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct PutObjectRetentionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectRetentionHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -2926,7 +2927,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct GetObjectTorrentHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectTorrentHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -2936,7 +2937,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct GetPartHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetPartHeaders: Hashable, HTTP.Header.Record {
         public var acceptRanges: String?
         public var contentLength: Int64?
         public var eTag: String?
@@ -3008,7 +3009,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct ListMultipartUploadsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListMultipartUploadsHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -3018,7 +3019,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct ListObjectAnnotationsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListObjectAnnotationsHeaders: Hashable, HTTP.Header.Record {
         public var objectVersionId: String?
         public var requestCharged: String?
 
@@ -3030,7 +3031,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct ListObjectVersionsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListObjectVersionsHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -3040,7 +3041,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct ListObjectsV2Headers: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListObjectsV2Headers: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -3050,7 +3051,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct ListPartsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListPartsHeaders: Hashable, HTTP.Header.Record {
         public var abortDate: String?
         public var abortRuleId: String?
         public var requestCharged: String?
@@ -3066,7 +3067,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct PutObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectHeaders: Hashable, HTTP.Header.Record {
         public var expiration: String?
         public var eTag: String?
         public var checksumCrc32: String?
@@ -3141,7 +3142,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct RestoreObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RestoreObjectHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
         public var restoreOutputPath: String?
 
@@ -3153,7 +3154,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct UpdateObjectEncryptionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateObjectEncryptionHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -3163,7 +3164,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct UploadPartHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadPartHeaders: Hashable, HTTP.Header.Record {
         public var serverSideEncryption: AmazonS3Contracts.API.Reply.UploadPartHeaders.Values.ServerSideEncryption?
         public var eTag: String?
         public var checksumCrc32: String?
@@ -3226,7 +3227,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct UploadPartCopyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadPartCopyHeaders: Hashable, HTTP.Header.Record {
         public var copySourceVersionId: String?
         public var serverSideEncryption: AmazonS3Contracts.API.Reply.UploadPartCopyHeaders.Values.ServerSideEncryption?
         public var sseCustomerAlgorithm: String?
@@ -3259,7 +3260,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct CompleteMultipartUploadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CompleteMultipartUploadHeaders: Hashable, HTTP.Header.Record {
         public var expiration: String?
         public var serverSideEncryption: AmazonS3Contracts.API.Reply.CompleteMultipartUploadHeaders.Values.ServerSideEncryption?
         public var versionId: String?
@@ -3286,7 +3287,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct HeadObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadObjectHeaders: Hashable, HTTP.Header.Record {
         public var deleteMarker: Bool?
         public var acceptRanges: String?
         public var expiration: String?
@@ -3334,6 +3335,7 @@ extension AmazonS3Contracts.API.Reply {
         public var contentType: String?
         public var metadata: [String: String]
 
+        @inline(never)
         public init(
             deleteMarker: Bool? = nil,
             acceptRanges: String? = nil,
@@ -3433,7 +3435,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct ListObjectsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListObjectsHeaders: Hashable, HTTP.Header.Record {
         public var requestCharged: String?
 
         public init(requestCharged: String? = nil) {
@@ -3443,7 +3445,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct CreateBucketHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateBucketHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
         public var bucketArn: String?
 
@@ -3455,7 +3457,7 @@ extension AmazonS3Contracts.API.Reply {
 }
 
 extension AmazonS3Contracts.API.Reply {
-    public struct HeadBucketHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadBucketHeaders: Hashable, HTTP.Header.Record {
         public var bucketArn: String?
         public var bucketLocationType: AmazonS3Contracts.API.Reply.HeadBucketHeaders.Values.BucketLocationType?
         public var bucketLocationName: String?
@@ -5242,6 +5244,7 @@ extension AmazonS3Contracts.API.Reply.GetObjectHeaders {
         @Named("Content-Type")
         public var contentType: String?
 
+        @inline(never)
         public init(
             deleteMarker: Bool? = nil,
             acceptRanges: String? = nil,
@@ -7887,6 +7890,7 @@ extension AmazonS3Contracts.API.Reply.HeadObjectHeaders {
         @Named("Content-Type")
         public var contentType: String?
 
+        @inline(never)
         public init(
             deleteMarker: Bool? = nil,
             acceptRanges: String? = nil,

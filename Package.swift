@@ -33,6 +33,7 @@ let package = Package(
             traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
         ),
         .package(url: "https://github.com/rule-codes/amazon-event-stream", branch: "main"),
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["AmazonEventStream", "Either", "Form", "Interface", "JSON", "Stream", "XML"]),
@@ -106,6 +107,7 @@ let package = Package(
                 .target(name: "Amazon S3 Contracts 1"),
                 .target(name: "Amazon S3 Types"),
                 .product(name: "Amazon Signature", package: "amazon-signature"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Coder", package: "coder"),

@@ -27,7 +27,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct AbortMultipartUploadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AbortMultipartUploadHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
         public var ifMatchInitiatedTime: String?
@@ -41,7 +41,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct CopyObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CopyObjectHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var acl: AmazonS3Contracts1.Request.CopyObjectHeaders.Values.Acl?
         public var cacheControl: String?
@@ -87,6 +87,7 @@ extension AmazonS3Contracts1.Request {
         public var expectedSourceBucketOwner: String?
         public var metadata: [String: String]
 
+        @inline(never)
         public init(
             copySource: String,
             acl: AmazonS3Contracts1.Request.CopyObjectHeaders.Values.Acl? = nil,
@@ -182,7 +183,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketMetadataConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketMetadataConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -192,7 +193,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct CreateBucketMetadataConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateBucketMetadataConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.CreateBucketMetadataConfigurationHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -228,7 +229,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketMetadataConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketMetadataConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -238,7 +239,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketMetadataTableConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketMetadataTableConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -248,7 +249,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct CreateBucketMetadataTableConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateBucketMetadataTableConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.CreateBucketMetadataTableConfigurationHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -276,7 +277,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketMetadataTableConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketMetadataTableConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -286,7 +287,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct CreateMultipartUploadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateMultipartUploadHeaders: Hashable, HTTP.Header.Record {
         public var acl: AmazonS3Contracts1.Request.CreateMultipartUploadHeaders.Values.Acl?
         public var cacheControl: String?
         public var contentDisposition: String?
@@ -388,7 +389,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct CreateSessionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateSessionHeaders: Hashable, HTTP.Header.Record {
         public var sessionMode: AmazonS3Contracts1.Request.CreateSessionHeaders.Values.SessionMode?
         public var serverSideEncryption: AmazonS3Contracts1.Request.CreateSessionHeaders.Values.ServerSideEncryption?
         public var sseKmsKeyId: String?
@@ -423,7 +424,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketAnalyticsConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketAnalyticsConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -458,7 +459,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketAnalyticsConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketAnalyticsConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -468,7 +469,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketCorsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketCorsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -478,7 +479,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketCorsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketCorsHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketCorsHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -502,7 +503,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketCorsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketCorsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -512,7 +513,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketEncryptionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketEncryptionHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -522,7 +523,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketEncryptionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketEncryptionHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketEncryptionHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -546,7 +547,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketEncryptionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketEncryptionHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -567,7 +568,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketIntelligentTieringConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketIntelligentTieringConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -604,7 +605,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketIntelligentTieringConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketIntelligentTieringConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -625,7 +626,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketInventoryConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketInventoryConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -676,7 +677,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketInventoryConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketInventoryConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -686,7 +687,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketLifecycleConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketLifecycleConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -696,7 +697,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketLifecycleConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketLifecycleConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketLifecycleConfigurationHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
         public var transitionDefaultMinimumObjectSize: AmazonS3Contracts1.Request.PutBucketLifecycleConfigurationHeaders.Values.TransitionDefaultMinimumObjectSize?
@@ -714,7 +715,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketLifecycleHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketLifecycleHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -735,7 +736,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketMetricsConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketMetricsConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -768,7 +769,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketMetricsConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketMetricsConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -778,7 +779,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketOwnershipControlsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketOwnershipControlsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -788,7 +789,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketOwnershipControlsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketOwnershipControlsHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var expectedBucketOwner: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketOwnershipControlsHeaders.Values.ChecksumAlgorithm?
@@ -812,7 +813,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketOwnershipControlsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketOwnershipControlsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -822,7 +823,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketPolicyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketPolicyHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -832,7 +833,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketPolicyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketPolicyHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketPolicyHeaders.Values.ChecksumAlgorithm?
         public var confirmRemoveSelfBucketAccess: Bool?
@@ -853,7 +854,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketPolicyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketPolicyHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -863,7 +864,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketReplicationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketReplicationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -873,7 +874,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketReplicationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketReplicationHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketReplicationHeaders.Values.ChecksumAlgorithm?
         public var token: String?
@@ -906,7 +907,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketReplicationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketReplicationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -916,7 +917,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketTaggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketTaggingHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -926,7 +927,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketTaggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketTaggingHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketTaggingHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -950,7 +951,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketTaggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketTaggingHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -960,7 +961,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketWebsiteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketWebsiteHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -970,7 +971,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketWebsiteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketWebsiteHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketWebsiteHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -1005,7 +1006,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketWebsiteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketWebsiteHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1027,7 +1028,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteObjectHeaders: Hashable, HTTP.Header.Record {
         public var mfa: String?
         public var requestPayer: String?
         public var bypassGovernanceRetention: Bool?
@@ -1072,7 +1073,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutObjectAnnotationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectAnnotationHeaders: Hashable, HTTP.Header.Record {
         public var objectIfMatch: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutObjectAnnotationHeaders.Values.ChecksumAlgorithm?
         public var checksumCrc32: String?
@@ -1141,7 +1142,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteObjectAnnotationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteObjectAnnotationHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
         public var objectIfMatch: String?
@@ -1167,7 +1168,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetObjectTaggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectTaggingHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
         public var requestPayer: String?
 
@@ -1191,7 +1192,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutObjectTaggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectTaggingHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutObjectTaggingHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -1234,7 +1235,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteObjectTaggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteObjectTaggingHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1244,7 +1245,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteObjectsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteObjectsHeaders: Hashable, HTTP.Header.Record {
         public var mfa: String?
         public var requestPayer: String?
         public var bypassGovernanceRetention: Bool?
@@ -1280,7 +1281,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetPublicAccessBlockHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetPublicAccessBlockHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1290,7 +1291,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutPublicAccessBlockHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutPublicAccessBlockHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutPublicAccessBlockHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -1320,7 +1321,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeletePublicAccessBlockHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeletePublicAccessBlockHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1330,7 +1331,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketAbacHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketAbacHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1340,7 +1341,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketAbacHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketAbacHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketAbacHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -1364,7 +1365,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketAccelerateConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketAccelerateConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
         public var requestPayer: String?
 
@@ -1376,7 +1377,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketAccelerateConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketAccelerateConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketAccelerateConfigurationHeaders.Values.ChecksumAlgorithm?
 
@@ -1398,7 +1399,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketAclHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketAclHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1408,7 +1409,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketAclHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketAclHeaders: Hashable, HTTP.Header.Record {
         public var acl: AmazonS3Contracts1.Request.PutBucketAclHeaders.Values.Acl?
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketAclHeaders.Values.ChecksumAlgorithm?
@@ -1455,7 +1456,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketAnalyticsConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketAnalyticsConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1465,7 +1466,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketDefaultStorageClassHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketDefaultStorageClassHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1475,7 +1476,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketDefaultStorageClassHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketDefaultStorageClassHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketDefaultStorageClassHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -1510,7 +1511,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketIntelligentTieringConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketIntelligentTieringConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1531,7 +1532,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketInventoryConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketInventoryConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1541,7 +1542,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketLocationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketLocationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1551,7 +1552,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketLoggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketLoggingHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1561,7 +1562,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketLoggingHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketLoggingHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketLoggingHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -1596,7 +1597,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketMetricsConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketMetricsConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1606,7 +1607,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketNotificationConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketNotificationConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1616,7 +1617,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketNotificationConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketNotificationConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
         public var skipDestinationValidation: Bool?
 
@@ -1649,7 +1650,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketPolicyStatusHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketPolicyStatusHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1659,7 +1660,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketRequestPaymentHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketRequestPaymentHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1669,7 +1670,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketRequestPaymentHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketRequestPaymentHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketRequestPaymentHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -1693,7 +1694,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetBucketVersioningHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBucketVersioningHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -1703,7 +1704,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutBucketVersioningHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutBucketVersioningHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutBucketVersioningHeaders.Values.ChecksumAlgorithm?
         public var mfa: String?
@@ -1778,7 +1779,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
         public var ifModifiedSince: String?
         public var ifNoneMatch: String?
@@ -1832,7 +1833,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetObjectAclHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectAclHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
 
@@ -1856,7 +1857,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutObjectAclHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectAclHeaders: Hashable, HTTP.Header.Record {
         public var acl: AmazonS3Contracts1.Request.PutObjectAclHeaders.Values.Acl?
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutObjectAclHeaders.Values.ChecksumAlgorithm?
@@ -1910,7 +1911,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetObjectAnnotationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectAnnotationHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
         public var checksumMode: String?
@@ -1936,7 +1937,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetObjectAttributesHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectAttributesHeaders: Hashable, HTTP.Header.Record {
         public var objectAttributes: [AmazonS3Contracts1.Request.GetObjectAttributesHeaders.Values.ObjectAttributes]
         public var maxParts: Int32?
         public var partNumberMarker: String?
@@ -1981,7 +1982,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetObjectLegalHoldHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectLegalHoldHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
 
@@ -2005,7 +2006,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutObjectLegalHoldHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectLegalHoldHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.PutObjectLegalHoldHeaders.Values.ChecksumAlgorithm?
@@ -2026,7 +2027,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetObjectLockConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectLockConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -2036,7 +2037,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutObjectLockConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectLockConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var token: String?
         public var contentMd5: String?
@@ -2072,7 +2073,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetObjectRetentionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectRetentionHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
 
@@ -2096,7 +2097,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutObjectRetentionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectRetentionHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var bypassGovernanceRetention: Bool?
         public var contentMd5: String?
@@ -2120,7 +2121,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetObjectTorrentHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetObjectTorrentHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
 
@@ -2147,7 +2148,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct GetPartHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetPartHeaders: Hashable, HTTP.Header.Record {
         public var range: String?
         public var requestPayer: String?
         public var expectedBucketOwner: String?
@@ -2175,7 +2176,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListBucketAnalyticsConfigurationsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListBucketAnalyticsConfigurationsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -2197,7 +2198,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListBucketIntelligentTieringConfigurationsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListBucketIntelligentTieringConfigurationsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -2219,7 +2220,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListBucketInventoryConfigurationsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListBucketInventoryConfigurationsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -2241,7 +2242,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListBucketMetricsConfigurationsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListBucketMetricsConfigurationsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -2311,7 +2312,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListMultipartUploadsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListMultipartUploadsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
         public var requestPayer: String?
 
@@ -2344,7 +2345,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListObjectAnnotationsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListObjectAnnotationsHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
 
@@ -2381,7 +2382,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListObjectVersionsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListObjectVersionsHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
         public var requestPayer: String?
         public var optionalObjectAttributes: [String]?
@@ -2431,7 +2432,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListObjectsV2Headers: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListObjectsV2Headers: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
         public var optionalObjectAttributes: [String]?
@@ -2463,7 +2464,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListPartsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListPartsHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
         public var sseCustomerAlgorithm: String?
@@ -2481,7 +2482,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct PutObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PutObjectHeaders: Hashable, HTTP.Header.Record {
         public var acl: AmazonS3Contracts1.Request.PutObjectHeaders.Values.Acl?
         public var cacheControl: String?
         public var contentDisposition: String?
@@ -2528,6 +2529,7 @@ extension AmazonS3Contracts1.Request {
         public var expectedBucketOwner: String?
         public var metadata: [String: String]
 
+        @inline(never)
         public init(
             acl: AmazonS3Contracts1.Request.PutObjectHeaders.Values.Acl? = nil,
             cacheControl: String? = nil,
@@ -2625,7 +2627,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct RenameObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RenameObjectHeaders: Hashable, HTTP.Header.Record {
         public var renameSource: String
         public var ifMatch: String?
         public var ifNoneMatch: String?
@@ -2676,7 +2678,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct RestoreObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RestoreObjectHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.RestoreObjectHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -2690,7 +2692,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct SelectObjectContentHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SelectObjectContentHeaders: Hashable, HTTP.Header.Record {
         public var sseCustomerAlgorithm: String?
         public var sseCustomerKey: String?
         public var sseCustomerKeyMd5: String?
@@ -2748,7 +2750,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct UpdateBucketMetadataAnnotationTableConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateBucketMetadataAnnotationTableConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.UpdateBucketMetadataAnnotationTableConfigurationHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -2784,7 +2786,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct UpdateBucketMetadataInventoryTableConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateBucketMetadataInventoryTableConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.UpdateBucketMetadataInventoryTableConfigurationHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -2817,7 +2819,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct UpdateBucketMetadataJournalTableConfigurationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateBucketMetadataJournalTableConfigurationHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.UpdateBucketMetadataJournalTableConfigurationHeaders.Values.ChecksumAlgorithm?
         public var expectedBucketOwner: String?
@@ -2857,7 +2859,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct UpdateObjectEncryptionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateObjectEncryptionHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
         public var contentMd5: String?
@@ -2893,7 +2895,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct UploadPartHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadPartHeaders: Hashable, HTTP.Header.Record {
         public var contentLength: Int64?
         public var contentMd5: String?
         public var checksumAlgorithm: AmazonS3Contracts1.Request.UploadPartHeaders.Values.ChecksumAlgorithm?
@@ -2971,7 +2973,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct UploadPartCopyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadPartCopyHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var copySourceIfMatch: String?
         public var copySourceIfModifiedSince: String?
@@ -3037,7 +3039,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct CompleteMultipartUploadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CompleteMultipartUploadHeaders: Hashable, HTTP.Header.Record {
         public var checksumCrc32: String?
         public var checksumCrc32c: String?
         public var checksumCrc64nvme: String?
@@ -3145,7 +3147,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct HeadObjectHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadObjectHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String?
         public var ifModifiedSince: String?
         public var ifNoneMatch: String?
@@ -3208,7 +3210,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct ListObjectsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListObjectsHeaders: Hashable, HTTP.Header.Record {
         public var requestPayer: String?
         public var expectedBucketOwner: String?
         public var optionalObjectAttributes: [String]?
@@ -3222,7 +3224,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct CreateBucketHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateBucketHeaders: Hashable, HTTP.Header.Record {
         public var acl: AmazonS3Contracts1.Request.CreateBucketHeaders.Values.Acl?
         public var grantFullControl: String?
         public var grantRead: String?
@@ -3258,7 +3260,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct DeleteBucketHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBucketHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -3268,7 +3270,7 @@ extension AmazonS3Contracts1.Request {
 }
 
 extension AmazonS3Contracts1.Request {
-    public struct HeadBucketHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadBucketHeaders: Hashable, HTTP.Header.Record {
         public var expectedBucketOwner: String?
 
         public init(expectedBucketOwner: String? = nil) {
@@ -3743,6 +3745,7 @@ extension AmazonS3Contracts1.Request.CopyObjectHeaders {
         @Named("x-amz-source-expected-bucket-owner")
         public var expectedSourceBucketOwner: String?
 
+        @inline(never)
         public init(
             copySource: String,
             acl: AmazonS3Contracts1.Request.CopyObjectHeaders.Values.Acl? = nil,
@@ -9355,6 +9358,7 @@ extension AmazonS3Contracts1.Request.PutObjectHeaders {
         @Named("x-amz-expected-bucket-owner")
         public var expectedBucketOwner: String?
 
+        @inline(never)
         public init(
             acl: AmazonS3Contracts1.Request.PutObjectHeaders.Values.Acl? = nil,
             cacheControl: String? = nil,
