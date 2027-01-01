@@ -13,6 +13,7 @@
     import IETF_RFC_8259
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @Suite struct `Amazon.S3.client Tests` {}
@@ -40,7 +41,7 @@
             request.headers[.init(unchecked: name)].first?.text
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the client writes, reads, sizes, lists and removes an object over the double, with the bucket in the path`() async throws {
             let held = Amazon.S3.Holding(["taken": [:]])
             let record = Record()
@@ -66,7 +67,7 @@
             )
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a call to a bucket is signed for its own host, with Amazon's published signature`() async throws {
             let record = Record()
             let s3 = record.api(at: .init(host: try .init("s3.amazonaws.com")))
@@ -85,7 +86,7 @@
             )
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a write is signed over the digest of its bytes, and sends its session's token`() async throws {
             let record = Record()
             let s3 = record.api(at: .init(host: try .init("s3.amazonaws.com")), token: "session")
@@ -109,7 +110,7 @@
             #expect(text(request.content) == "Welcome to Amazon S3.")
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a reply of S3 Object Lambda goes to the host of its route, signed for that service`() async throws {
             let record = Record()
             let s3 = record.api(at: try .init(region: "eu-west-1"))
@@ -127,7 +128,7 @@
     }
 
     extension `Amazon.S3.client Tests` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a call that Amazon refuses without a checksum gets one, unless it has its own`() async throws {
             let record = Record()
             let s3 = record.api(at: .init(host: try .init("s3.amazonaws.com")))
@@ -144,7 +145,7 @@
             #expect(Self.header("x-amz-checksum-sha256", of: try #require(record.last)) == nil)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the calls that get a checksum are those the model names`() async throws {
             let model = try Model.whole.get()
             // SAFETY: a Mutex, not an actor: it guards one short write and one read of this text, none across an await; no atomic holds a string.

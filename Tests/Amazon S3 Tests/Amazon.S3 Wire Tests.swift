@@ -9,6 +9,7 @@
     import IETF_RFC_1123
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @Suite struct `Amazon.S3 Wire Tests` {}
@@ -70,7 +71,7 @@
     }
 
     extension `Amazon.S3 Wire Tests` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `what is known of an object is read from its headers, and an absent object is refused as not found`() async throws {
             let script = Script([
                 Answer(
@@ -111,7 +112,7 @@
             )
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a listing is read from Amazon's XML, entities and all, with the token of the next page`() async throws {
             let body = """
                 <?xml version="1.0" encoding="UTF-8"?>
@@ -150,7 +151,7 @@
             )
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a range is the body of a 206, and any other success is unreadable`() async throws {
             let script = Script([Answer(status: 206, body: [1, 2, 3]), Answer(status: 200, body: [1, 2, 3])])
             let s3 = try script.api()
@@ -160,7 +161,7 @@
             #expect(script.seen.withLock { $0.first } == Seen(method: "GET", address: "https://films.store.example/k?x-id=GetObject", range: "bytes=5-7", signed: true))
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a removal and a creation succeed on a success, and a 404, a 409 and a lost send are failures`() async throws {
             let script = Script([Answer(status: 204), Answer(status: 404), Answer(status: 200), Answer(status: 409), Answer(status: 500)])
             let s3 = try script.api()
@@ -176,7 +177,7 @@
             #expect(script.seen.withLock { $0[2].address } == "https://films.store.example/")
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an object is written whole and read back whole, and an absent object is refused as not found`() async throws {
             let script = Script([Answer(status: 200), Answer(status: 200, body: [7, 8]), Answer(status: 404), Answer(status: 403)])
             let s3 = try script.api()
@@ -190,7 +191,7 @@
             )
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an upload in parts gives each part's tag, and a finish that answers 200 with an error is refused`() async throws {
             let started = "<InitiateMultipartUploadResult><Key>films/k</Key><UploadId>2~abc</UploadId></InitiateMultipartUploadResult>"
             let finished = "<CompleteMultipartUploadResult><Key>films/k</Key></CompleteMultipartUploadResult>"
@@ -220,7 +221,7 @@
             #expect(script.seen.withLock { $0[1].address } == "https://films.store.example/films/k?x-id=UploadPart&partNumber=1&uploadId=2~abc")
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the bucket stands in the path where the address says so, and where a host cannot hold its name`() async throws {
             let path = Script([Answer(status: 200)])
             _ = try await path.api(.path).getObject(bucket: "films", key: "a//b/", .init(), .init())

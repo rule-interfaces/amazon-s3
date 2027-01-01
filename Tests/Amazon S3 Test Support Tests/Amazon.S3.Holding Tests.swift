@@ -5,6 +5,7 @@ import HTTP
 import HTTP_Router
 import HTTP_Router_Interface
 import IETF_RFC_9110
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite struct `Amazon.S3.Holding Tests` {}
@@ -16,7 +17,7 @@ extension `Amazon.S3.Holding Tests` {
 
     static let absent = Amazon.S3.Failure.refused(.notFound, reason: .init(code: "NoSuchKey", message: "The specified key does not exist."))
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a listing of none, of one page and of several holds each key and group once, in order`() async throws {
         let odd = ["a&<b>\"'.txt", "a b+c%25?#=.txt", "dir/x", "dir/y", "é\r.txt"]
         let s3 = Self.api(Amazon.S3.Holding(["films": Dictionary(uniqueKeysWithValues: odd.map { ($0, bytes("1")) })]))
@@ -42,7 +43,7 @@ extension `Amazon.S3.Holding Tests` {
         #expect(pages == 4)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a copy carries the content, type and own metadata of its source`() async throws {
         let held = Amazon.S3.Holding(["films": ["a b": bytes("hello")], "copies": [:]])
         await held.describe("a b", in: "films", type: "video/mp4", metadata: ["take": "4"])
@@ -58,7 +59,7 @@ extension `Amazon.S3.Holding Tests` {
         await #expect(throws: Self.absent) { try await s3.copyObject(bucket: "copies", key: "c", .init(copySource: gone.description)) }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a refusal is read with S3's code and message, and that of a HEAD with its status alone`() async {
         let s3 = Self.api(Amazon.S3.Holding(["films": [:]]))
 
@@ -74,7 +75,7 @@ extension `Amazon.S3.Holding Tests` {
 }
 
 extension `Amazon.S3.Holding Tests` {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `an upload in parts joins them in the order of their tags`() async throws {
         let held = Amazon.S3.Holding(["films": [:]])
         let s3 = Self.api(held)
