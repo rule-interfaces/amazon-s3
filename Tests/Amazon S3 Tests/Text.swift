@@ -1,8 +1,8 @@
 import Byte
 
-func bytes(_ text: String) -> [Byte] { text.utf8.map(Byte.init(bitPattern:)) }
+func bytes(_ text: String) -> [Byte] { [Byte](utf8: text) }
 
-func text(_ bytes: [Byte]?) -> String { String(decoding: (bytes ?? []).map(\.bitPattern), as: UTF8.self) }
+func text(_ bytes: [Byte]?) -> String { String(decoding: bytes ?? [], as: UTF8.self) }
 
 func printed(_ value: Any) -> [String] {
     var dumped = ""

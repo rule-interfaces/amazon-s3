@@ -181,7 +181,7 @@
         func `an object is written whole and read back whole, and an absent object is refused as not found`() async throws {
             let script = Script([Answer(status: 200), Answer(status: 200, body: [7, 8]), Answer(status: 404), Answer(status: 403)])
             let s3 = try script.api()
-            _ = try await s3.putObject(bucket: "films", key: "films/k/0", .init(), .init([7, 8].map { Byte($0) }))
+            _ = try await s3.putObject(bucket: "films", key: "films/k/0", .init(), .init([Byte](bitPatterns: [7, 8])))
             #expect(try await s3.getObject(bucket: "films", key: "films/k/0", .init(), .init()).body.map(\.bitPattern) == [7, 8])
             await #expect(throws: Amazon.S3.Failure.refused(.init(404), reason: nil)) { try await s3.getObject(bucket: "films", key: "films/k/1", .init(), .init()) }
             await #expect(throws: Amazon.S3.Failure.refused(.init(403), reason: nil)) { try await s3.putObject(bucket: "films", key: "k", .init(), .init([])) }

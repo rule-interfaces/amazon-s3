@@ -110,7 +110,7 @@ extension `Amazon.S3 Tests` {
 
     @Test
     func `a range holds a byte, and its last byte has a place that a number can hold`() {
-        let last = Ordinal(UInt.max)
+        let last = Ordinal.max
         #expect(Amazon.S3.Range(offset: 0, count: 0) == nil)
         #expect(Amazon.S3.Range(offset: last, count: 1)?.description == "bytes=\(UInt.max)-\(UInt.max)")
         #expect(Amazon.S3.Range(offset: last, count: 2) == nil)

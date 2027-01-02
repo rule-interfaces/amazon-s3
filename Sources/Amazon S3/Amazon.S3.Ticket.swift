@@ -32,7 +32,7 @@ extension Amazon.S3 {
             ]
             if let token = credential.token { conditions.append("{\"x-amz-security-token\":" + quoted(token) + "}") }
             let text = "{\"expiration\":" + quoted(expiry.extended) + ",\"conditions\":[" + conditions.joined(separator: ",") + "]}"
-            let policy = IETF.RFC.`4648`.Base64.Encoder()(text.utf8.map { Byte($0) })
+            let policy = IETF.RFC.`4648`.Base64.Encoder()([Byte](bitPatterns: text.utf8))
             self.address = "https://" + address.authority(of: bucket) + (address.holds(bucket) ? "/" : "/" + Amazon.Signature.escaped(bucket, slash: .escaped))
             var fields: [Amazon.Signature.Pair] = [
                 .init("key", key),
